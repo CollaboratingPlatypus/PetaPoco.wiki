@@ -14,9 +14,9 @@ Peta is avaiable in three main flavours
 
 ## Sections
 
-[Quick start](Quick start)
-[Mapping entities](Mapping)
-[Inserting entities](Inserting)
-[Updating entities](Updating)
-[Saving entities](Saving)
-[Deleting entities](Deleting)
+* [Quick start](Quick start)
+* [Mapping entities](Mapping)
+* [Inserting entities](Inserting)
+* [Updating entities](Updating)
+* [Saving entities](Saving)
+* [Deleting entities](Deleting)
