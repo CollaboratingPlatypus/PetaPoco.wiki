@@ -1,5 +1,3 @@
-##Ways to instantiate PetaPoco
-
 There are various way to construct a new instance PetaPoco with each trying to solve a particular use case.
 
 The API, as it stands, is currently comprised of:
@@ -12,6 +10,8 @@ public Database(string connectionString, DbProviderFactory factory)
 public Database(string connectionStringName)
 public Database(string connectionString, IProvider provider)
 ```
+
+## Each constructor option explained
 
 ### `public Database()`
 
