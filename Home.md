@@ -4,7 +4,7 @@ PetaPoco is a tiny, fast, easy to use micro-ORM for .NET and Mono. It is adored 
 
 Take five minutes to try PetaPoco, I’m sure you’re going to love it.
 
-[Quick start](QuickStart)
+[Quick start](Quick-Start)
 
 ## Flavours
 
