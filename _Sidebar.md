@@ -24,6 +24,6 @@
 
 [Unit test guidelines](UnitTesting)
 
-[Integration test guidelines)(IntegrationTesting)
+[Integration test guidelines](IntegrationTesting)
 
 [Building](Building)
