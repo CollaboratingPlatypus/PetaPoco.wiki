@@ -8,7 +8,7 @@
 
 [Ways to instantiate PetaPoco](Ways-to-instantiate-PetaPoco)
 
-[Mapping entities](Mapping)
+[Mapping entities](Mapping-Entities)
 
 [Inserting](Inserting)
 
