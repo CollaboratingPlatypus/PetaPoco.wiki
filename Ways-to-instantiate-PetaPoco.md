@@ -11,6 +11,27 @@ public Database(string connectionStringName)
 public Database(string connectionString, IProvider provider)
 ```
 
+## Useful information
+
+Version 5.1.84 or greater does not require a [DbProviderFactory](https://msdn.microsoft.com/en-us/library/dd0w4a2z.aspx) registration for any particular SQL client for Database use. However, there is a minor got-cha here, which is the provider name still needs to be set. A list of valid provider names given below. 
+
+_**Note:** Users of the T4 templates will still require a DbProviderFactory registration, a valid .net provider name, and the additional GAC registration of their selected SQL client. For more detailed instructions for the T4 template, please read the top of the [T4 include file](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/T4%20Templates/PetaPoco.Core.ttinclude)._
+
+## Valid provider names
+
+Valid provider names are:
+
+|Provider|Accepted provider names|
+---------|-----------------------|
+|MySqlDatabaseProvider|MySql,MySql.Data.MySqlClient|
+|PostgreSQLDatabaseProvider|Npgsql, pgsql|
+|SQLiteDatabaseProvider|SQLite,System.Data.SQLite|
+|SqlServerCEDatabaseProviders|SqlServerCe, SqlCeConnection, System.Data.SqlServerCe.4.0|
+|OracleDatabaseProvider|Oracle, Oracle.ManagedDataAccess.Client|
+|SqlServerDatabaseProvider (Default)|SqlServer, System.Data.SqlClient|
+
+_**Note:** the casing of the provider name does not matter, as comparisons are [invariant culture ignore case](https://msdn.microsoft.com/en-us/library/system.stringcomparer.invariantcultureignorecase.aspx)._
+
 ## Each constructor option explained
 
 ### `public Database()`
@@ -23,13 +44,9 @@ The parameterless constructor is a quick and easy way to create a new instance o
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <system.data>
-    <DbProviderFactories>
-      <remove invariant="Npgsql"/>
-      <add name="PostgreSQL Data Provider" invariant="Npgsql" description=".Net Data Provider for PostgreSQL" type="Npgsql.NpgsqlFactory, Npgsql"/>
-    </DbProviderFactories>
-  </system.data>
   <connectionStrings>
-    <add name="postgres" connectionString="Host=127.0.0.1;Username=petapoco;Password=petapoco;Database=petapoco;Port=5001;Pooling=false" providerName="Npgsql"/>
+    <clear />
+    <add name="postgres" connectionString="Host=127.0.0.1;Username=petapoco;Password=petapoco;Database=petapoco;Port=5001;" providerName="Npgsql"/>
   </connectionStrings>
 </configuration>
 ```
@@ -42,22 +59,27 @@ _**Note:** Please be aware that PetaPoco does not take ownership of the connecti
  
 ### `public Database(string connectionString, string providerName = null)`
 
-With this constructor one simply provides a connection string and optional provider name. If no provider name is given, the default SQL Server provider is used. 
-
-_**Note:** the casing of the provider name does not matter, as comparisons are [invariant culture ignore case](https://msdn.microsoft.com/en-us/library/system.stringcomparer.invariantcultureignorecase.aspx)._
-
-Valid provider names are:
-
-|Provider|Accepted provider names|
----------|-----------------------|
-|MySqlDatabaseProvider|MySql|
-|MySqlDatabaseProvider|MySql|
-|PostgreSQLDatabaseProvider|Npgsql|
-|SQLiteDatabaseProvider|SQLite|
-|SqlServerCEDatabaseProviders|SqlServerCe, SqlCeConnection|
-|OracleDatabaseProvider|Oracle|
-|SqlServerDatabaseProvider (Default)|SqlServer, System.Data.SqlClient|
+With this constructor one simply provides a connection string and optional provider name. If no provider name is given, the default SQL Server provider is used. A table of valid provider names are provider [here](#valid-provider-names).
 
 ### `public Database(string connectionStringName)`
+
+Hopefully this one is fairly obvious. If you guessed it maps the given connection string name to a connection string in the app/web config with the same name, then congrats for you. 
+
+_**Note:** Ensure you give the connection string entry a valid provider name. A table of valid provider names are provider [here](#valid-provider-names)._
+
+> Sample MySQL app/web configuration file.
+```XML
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+    <connectionStrings>
+        <add name="mysql" connectionString="Server=127.0.0.1;Uid=petapoco;Pwd=petapoco;Database=petapoco;Port=5002" providerName="MySql" />        
+    </connectionStrings>
+</configuration>
+```
+
+> Sample instantiation of PetaPoco using the aforementioned MySQL configuration.
+```C#
+var db = new Database("mysql");
+```
 
 ### `public Database(string connectionString, IProvider provider)`
