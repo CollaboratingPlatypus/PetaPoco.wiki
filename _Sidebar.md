@@ -27,3 +27,5 @@
 [Integration test guidelines](Integration-Testing-Guidelines)
 
 [Building](Building)
+
+[Joing the team](Joining-The-Team)
