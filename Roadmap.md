@@ -1,6 +1,7 @@
 Version 5.1:
 
 * Code clean up :fire:
+* Documentation :fire:
 * Set up xUnit integration/unit tests infrastructure
  * Solution :white_check_mark:
  * CI Server 
