@@ -1,10 +1,10 @@
 [Home](Home)
 
-[Road map](RoadMap)
+[Road map](Road-Map)
 
 # PetaPoco Docs
 
-[Quick start](QuickStart)
+[Quick start](Quick-Start)
 
 [Ways to instantiate PetaPoco](Ways-to-instantiate-PetaPoco)
 
@@ -22,8 +22,8 @@
 
 [Contributing] (https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/contributing.md)
 
-[Unit test guidelines](UnitTesting)
+[Unit test guidelines](Unit-Testing-Guidelines)
 
-[Integration test guidelines](IntegrationTesting)
+[Integration test guidelines](Integration-Testing-Guidelines)
 
 [Building](Building)
