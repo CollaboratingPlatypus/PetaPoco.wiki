@@ -65,7 +65,7 @@ With this constructor one simply provides a connection string and optional provi
 
 Hopefully this one is fairly obvious. If you guessed it maps the given connection string name to a connection string in the app/web config with the same name, then congrats for you. 
 
-_**Note:** Ensure you give the connection string entry a valid provider name. A table of valid provider names are provider [here](#valid-provider-names)._
+_**Note:** Ensure you give the connection string entry a valid provider name. A table of valid provider names are provider [here](#valid-provider-names). If no provider name is set, the default SQL Server provider is used._
 
 > Sample MySQL app/web configuration file.
 ```XML
