@@ -18,6 +18,7 @@
 
 [Querying](Querying)
 
+[T4 Template Poco Builder](T4-Template-Poco-Builder)
 # Contributors
 
 [Contributing] (https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/contributing.md)
