@@ -17,6 +17,7 @@ Version 5.1:
  * Page
  * Query (LINQ inspired)
  * Execute
+* Integration tests for T4 template
 * Extract interface of Database (Help make usage unit testing easier) :white_check_mark:
 * Expose more internals to allow custom DB Providers :white_check_mark:
 * Add easier construction options :white_check_mark:
