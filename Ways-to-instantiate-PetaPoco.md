@@ -13,9 +13,9 @@ public Database(string connectionString, IProvider provider)
 
 ## General information
 
-Version 5.1.84 or greater does not require a [DbProviderFactory](https://msdn.microsoft.com/en-us/library/dd0w4a2z.aspx) registration for any particular SQL client. However, there is potential for a minor got-cha here, as the provider name still needs to be set as PetaPoco uses this to choose correct DB provider. A list of valid provider names is given below. 
+Version 5.1.84 or greater does not require a [DbProviderFactory](https://msdn.microsoft.com/en-us/library/dd0w4a2z.aspx) registration for any particular SQL client. However, there is potential for a minor gotcha here, as the provider name still needs to be set as PetaPoco uses this to choose correct DB provider. A list of valid provider names is given below. 
 
-_**Note:** Users of the T4 templates will still require a DbProviderFactory registration, a valid .net provider name, and the additional GAC registration of their selected SQL client. For more detailed instructions for the T4 template usage, please read the top of the [T4 include file](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/T4%20Templates/PetaPoco.Core.ttinclude)._
+_**Note:** Users of the T4 templates will still require a DbProviderFactory registration, a valid .net provider name and the additional GAC registration of their selected SQL client. For more detailed instructions for the T4 template usage, please read the top of the [T4 include file](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/T4%20Templates/PetaPoco.Core.ttinclude)._
 
 ## Provider names
 
@@ -68,7 +68,7 @@ _**Note:** Please be aware that PetaPoco does not take ownership of the connecti
  
 #### `public Database(string connectionString, string providerName = null)`
 
-With this constructor one simply provides a connection string and optional provider name. If no provider name is given, the default SQL Server provider is used. A table of valid provider names can be found [here](#valid-provider-names).
+With this constructor one simply provides a connection string and an optional provider name. If no provider name is given, the default SQL Server provider is used. A table of valid provider names can be found [here](#valid-provider-names).
 
 #### `public Database(string connectionStringName)`
 
@@ -95,7 +95,7 @@ var db = new Database("mysql");
 
 #### `public Database(string connectionString, IProvider provider)`
 
-This constructor is the most flexible when compared with the others. The flexibility is due to acceptance of the an IProvider instance. IProvider is the interface that all built-in DB providers inherit. This means that using this constructor one can provider their own DB provider, perhaps supporting an unsupported DB type (PR Please), or their own customised DB type by extending one of the built-in providers.  
+This constructor is the most flexible when compared with the others. The flexibility is due to acceptance of an IProvider instance. IProvider is the interface that all built-in DB providers inherit. This means that using this constructor, one can provide their own DB provider, perhaps supporting an unsupported DB type (PR Please), or their own customised DB type by extending one of the built-in providers.  
 
 
 > Sample instantiation of firebird DB. (See [#210](/CollaboratingPlatypus/PetaPoco/issues/210), if you're interested developing it)
