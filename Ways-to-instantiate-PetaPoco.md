@@ -1,4 +1,4 @@
-There are various way to construct a new instance PetaPoco, each solving a particular use case.
+There are various way to construct a new instance of PetaPoco, each solving a particular use case.
 
 The API, as it stands, comprises:
 
