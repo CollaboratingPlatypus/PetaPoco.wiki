@@ -1,6 +1,8 @@
 ## Welcome to the official PetaPoco wiki!
 
-:exclamation: We are currently rewriting the documentation for PetaPoco. If a page isn't finished yet, please review to the [original documentation](http://www.toptensoftware.com/petapoco/) :exclamation:
+<br>
+
+:exclamation: We are in process of rewriting the documentation. If something is missing please review the [old documentation](http://www.toptensoftware.com/petapoco/) :exclamation:
 
 <br>
 
