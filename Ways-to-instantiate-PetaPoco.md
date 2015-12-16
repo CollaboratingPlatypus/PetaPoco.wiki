@@ -1,6 +1,6 @@
-There are various way to construct a new instance PetaPoco with each trying to solve a particular use case.
+There are various way to construct a new instance PetaPoco, each solving a particular use case.
 
-The API, as it stands, is currently comprised of:
+The API, as it stands, comprises:
 
 ```c#
 public Database()
@@ -11,13 +11,13 @@ public Database(string connectionStringName)
 public Database(string connectionString, IProvider provider)
 ```
 
-## Useful information
+## General information
 
-Version 5.1.84 or greater does not require a [DbProviderFactory](https://msdn.microsoft.com/en-us/library/dd0w4a2z.aspx) registration for any particular SQL client for Database use. However, there is a minor got-cha here, which is the provider name still needs to be set. A list of valid provider names given below. 
+Version 5.1.84 or greater does not require a [DbProviderFactory](https://msdn.microsoft.com/en-us/library/dd0w4a2z.aspx) registration for any particular SQL client. However, there is potential for a minor got-cha here, as the provider name still needs to be set as PetaPoco uses this to choose correct DB provider. A list of valid provider names is given below. 
 
-_**Note:** Users of the T4 templates will still require a DbProviderFactory registration, a valid .net provider name, and the additional GAC registration of their selected SQL client. For more detailed instructions for the T4 template, please read the top of the [T4 include file](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/T4%20Templates/PetaPoco.Core.ttinclude)._
+_**Note:** Users of the T4 templates will still require a DbProviderFactory registration, a valid .net provider name, and the additional GAC registration of their selected SQL client. For more detailed instructions for the T4 template usage, please read the top of the [T4 include file](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/T4%20Templates/PetaPoco.Core.ttinclude)._
 
-## Valid provider names
+## Provider names
 
 Valid provider names are:
 
@@ -30,42 +30,49 @@ Valid provider names are:
 |OracleDatabaseProvider|Oracle, Oracle.ManagedDataAccess.Client|
 |SqlServerDatabaseProvider (Default)|SqlServer, System.Data.SqlClient|
 
-_**Note:** the casing of the provider name does not matter, as comparisons are [invariant culture ignore case](https://msdn.microsoft.com/en-us/library/system.stringcomparer.invariantcultureignorecase.aspx)._
+> Sample provider name in use.
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <connectionStrings>
+    <add name="SomeName" connectionString="SomeConnectionString" providerName="Npgsql"/>
+  </connectionStrings>
+</configuration>
+```
+
+_**Note:** the casing of the provider name does not matter._
 
 ## Each constructor option explained
 
-### `public Database()`
+#### `public Database()`
 
 The parameterless constructor is a quick and easy way to create a new instance of PetaPoco. This constructor will use the first [connection string](https://msdn.microsoft.com/en-us/library/ms254494.aspx) it finds in the app/web configuration.
 
 > Sample postgre app/web configuration file.
-
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
-  <system.data>
   <connectionStrings>
-    <clear />
     <add name="postgres" connectionString="Host=127.0.0.1;Username=petapoco;Password=petapoco;Database=petapoco;Port=5001;" providerName="Npgsql"/>
   </connectionStrings>
 </configuration>
 ```
 
-### `public Database(IDbConnection connection)`
+#### `public Database(IDbConnection connection)`
 
 The constructor which takes an instance of an [existing connection](https://msdn.microsoft.com/en-us/library/system.data.idbconnection.aspx) is one of PetaPoco's more interesting and less known features. The **why** lies with the use case. It's not hard to imagine a situation where a project uses its own implementation of a DAL or a product like [EF](http://www.asp.net/entity-framework) and has a need to easily access/manipulate data. In such a case, one can simply acquire a IDbConnection and construct an instance of PetaPoco for easy data access and manipulation.
 
 _**Note:** Please be aware that PetaPoco does not take ownership of the connection management when using this constructor, that responsibility to left to the caller._
  
-### `public Database(string connectionString, string providerName = null)`
+#### `public Database(string connectionString, string providerName = null)`
 
-With this constructor one simply provides a connection string and optional provider name. If no provider name is given, the default SQL Server provider is used. A table of valid provider names are provider [here](#valid-provider-names).
+With this constructor one simply provides a connection string and optional provider name. If no provider name is given, the default SQL Server provider is used. A table of valid provider names can be found [here](#valid-provider-names).
 
-### `public Database(string connectionStringName)`
+#### `public Database(string connectionStringName)`
 
 Hopefully this one is fairly obvious. If you guessed it maps the given connection string name to a connection string in the app/web config with the same name, then congrats for you. 
 
-_**Note:** Ensure you give the connection string entry a valid provider name. A table of valid provider names are provider [here](#valid-provider-names). If no provider name is set, the default SQL Server provider is used._
+_**Note:** Ensure you give the connection string entry a valid provider name. A table of valid provider names can be found [here](#valid-provider-names). If no provider name is set, the default SQL Server provider is used._
 
 > Sample MySQL app/web configuration file.
 ```XML
@@ -82,4 +89,6 @@ _**Note:** Ensure you give the connection string entry a valid provider name. A 
 var db = new Database("mysql");
 ```
 
-### `public Database(string connectionString, IProvider provider)`
+#### `public Database(string connectionString, IProvider provider)`
+
+
