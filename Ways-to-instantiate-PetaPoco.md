@@ -23,9 +23,9 @@ Valid provider names are:
 
 |Provider|Accepted provider names|
 ---------|-----------------------|
-|MySqlDatabaseProvider|MySql,MySql.Data.MySqlClient|
+|MySqlDatabaseProvider|MySql, MySql.Data.MySqlClient|
 |PostgreSQLDatabaseProvider|Npgsql, pgsql|
-|SQLiteDatabaseProvider|SQLite,System.Data.SQLite|
+|SQLiteDatabaseProvider|SQLite, System.Data.SQLite|
 |SqlServerCEDatabaseProviders|SqlServerCe, SqlCeConnection, System.Data.SqlServerCe.4.0|
 |OracleDatabaseProvider|Oracle, Oracle.ManagedDataAccess.Client|
 |SqlServerDatabaseProvider (Default)|SqlServer, System.Data.SqlClient|
