@@ -95,7 +95,7 @@ var db = new Database("mysql");
 
 #### `public Database(string connectionString, IProvider provider)`
 
-This constructor is the most flexible when compared with the others. The flexibility is due to acceptance of the an object conforming to the IProvider contract. IProvider is the interface that all built-in DB providers inherit. This means that using this constructor one can provider their own DB provider, perhaps supporting an unsupported DB type (PR Please), or ones own customised DB type by extending one of the built-in providers.  
+This constructor is the most flexible when compared with the others. The flexibility is due to acceptance of the an IProvider instance. IProvider is the interface that all built-in DB providers inherit. This means that using this constructor one can provider their own DB provider, perhaps supporting an unsupported DB type (PR Please), or their own customised DB type by extending one of the built-in providers.  
 
 
 > Sample instantiation of firebird DB. (See [#210](/CollaboratingPlatypus/PetaPoco/issues/210), if you're interested developing it)
