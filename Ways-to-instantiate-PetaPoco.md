@@ -31,6 +31,7 @@ Valid provider names are:
 |SqlServerDatabaseProvider (Default)|SqlServer, System.Data.SqlClient|
 
 > Sample provider name in use.
+
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
@@ -49,6 +50,7 @@ _**Note:** the casing of the provider name does not matter._
 The parameterless constructor is a quick and easy way to create a new instance of PetaPoco. This constructor will use the first [connection string](https://msdn.microsoft.com/en-us/library/ms254494.aspx) it finds in the app/web configuration.
 
 > Sample postgre app/web configuration file.
+
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
@@ -75,6 +77,7 @@ Hopefully this one is fairly obvious. If you guessed it maps the given connectio
 _**Note:** Ensure you give the connection string entry a valid provider name. A table of valid provider names can be found [here](#valid-provider-names). If no provider name is set, the default SQL Server provider is used._
 
 > Sample MySQL app/web configuration file.
+
 ```XML
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
@@ -85,6 +88,7 @@ _**Note:** Ensure you give the connection string entry a valid provider name. A 
 ```
 
 > Sample instantiation of PetaPoco using the aforementioned MySQL configuration.
+
 ```C#
 var db = new Database("mysql");
 ```
@@ -95,12 +99,14 @@ This constructor is the most flexible when compared with the others. The flexibi
 
 
 > Sample instantiation of firebird DB. (See [#210](/CollaboratingPlatypus/PetaPoco/issues/210), if you're interested developing it)
+
 ```C#
 var connectionString = ConfigurationManager.ConnectionStrings["firebird"].ConnectionString;
 var db = new Database(connectionString, new FirebirdDBPovider());
-``` 
+```
 
 > Sample custom SQL Server DB Provider
+
 ```C#
 public class CustomSqlServerDatabaseProvider : SqlServerDatabaseProvider
 {
@@ -112,5 +118,4 @@ public class CustomSqlServerDatabaseProvider : SqlServerDatabaseProvider
 
 var connectionString = ConfigurationManager.ConnectionStrings[0].ConnectionString;
 var db = new Database(connectionString, new CustomSqlServerDatabaseProvider());
-``` 
-
+```
