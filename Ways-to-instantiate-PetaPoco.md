@@ -43,7 +43,7 @@ Valid provider names are:
 
 _**Note:** the casing of the provider name does not matter._
 
-## Each constructor option explained
+## Constructors
 
 #### `public Database()`
 
