@@ -5,7 +5,7 @@ Version 5.1:
 * Set up xUnit integration/unit tests infrastructure
  * Solution :white_check_mark:
  * CI Server 
-* Unit tests for common APIs
+* Unit tests for common APIs :fire:
 * Integration tests for all major APIs 
  * Constructing :white_check_mark:
  * Update :white_check_mark:
