@@ -18,6 +18,17 @@ public class Article
 
 ```c#
 var db = new PetaPoco.Database("connectionStringName");
+
+// Or the fluent configuration (Postgres as an example)
+var db = DatabaseConfiguration.Build()
+         .UsingConnectionString("Host=127.0.0.1;Username=petapoco;Password=petapoco;Database=petapoco;Port=5001")
+         .UsingProvider<PostgreSQLDatabaseProvider>()
+         .UsingDefaultMapper<ConventionMapper>(m =>
+         {
+             m.InflectTableName = (inflector, s) => inflector.Underscore(s).ToLowerInvariant();
+             m.InflectColumnName = (inflector, s) => inflector.Underscore(s).ToLowerInvariant();
+         })
+         .Create();
 ```
 
 > For more information about instantiating PetaPoco, see [ways to instantiate PetaPoco](Ways-to-instantiate-PetaPoco)
