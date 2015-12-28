@@ -8,6 +8,8 @@
 
 [Ways to instantiate PetaPoco](Ways-to-instantiate-PetaPoco)
 
+[Fluent configuration](Fluent-Configuration)
+
 [Mapping entities](Mapping-Entities)
 
 [Inserting](Inserting)
