@@ -25,8 +25,8 @@ var db = DatabaseConfiguration.Build()
          .UsingProvider<PostgreSQLDatabaseProvider>()
          .UsingDefaultMapper<ConventionMapper>(m =>
          {
-             m.InflectTableName = (inflector, s) => inflector.Underscore(s).ToLowerInvariant();
-             m.InflectColumnName = (inflector, s) => inflector.Underscore(s).ToLowerInvariant();
+             m.InflectTableName = (inflector, s) => inflector.Pluralise(inflector.Underscore(s));
+             m.InflectColumnName = (inflector, s) => inflector.Underscore(s);
          })
          .Create();
 ```
