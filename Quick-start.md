@@ -19,7 +19,7 @@ public class Article
 ```c#
 var db = new PetaPoco.Database("connectionStringName");
 
-// Or the fluent configuration (Postgres as an example)
+// Or the fluent configuration (PostgreSQL as an example)
 var db = DatabaseConfiguration.Build()
          .UsingConnectionString("Host=127.0.0.1;Username=petapoco;Password=petapoco;Database=petapoco;Port=5001")
          .UsingProvider<PostgreSQLDatabaseProvider>()
