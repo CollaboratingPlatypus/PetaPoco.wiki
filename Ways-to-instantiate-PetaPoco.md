@@ -3,12 +3,16 @@ There are various way to construct a new instance of PetaPoco, each solving a pa
 The API, as it stands, comprises:
 
 ```c#
+// Fluent configuration constructor
+public Database(IBuildConfiguration configuration)
+
+// Traditional constructors
 public Database()
 public Database(IDbConnection connection)
 public Database(string connectionString, string providerName = null)
 public Database(string connectionString, DbProviderFactory factory)
 public Database(string connectionStringName)
-public Database(string connectionString, IProvider provider)
+public Database(string connectionString, IProvider provider, IMapper defaultMapper = null)
 ```
 
 ## General information
@@ -43,7 +47,13 @@ Valid provider names are:
 
 _**Note:** the casing of the provider name does not matter._
 
-## Constructors
+## Fluent configuration constructor
+
+#### `public Database(IBuildConfiguration configuration)`
+
+PetaPoco supports [fluent configuration](Fluent-Configuration) and is the easiest way to configure and create PetaPoco instances. Please read the [fluent configuration](Fluent-Configuration) documentation for more information.
+
+## Traditional constructors
 
 #### `public Database()`
 
@@ -101,10 +111,9 @@ var db = new Database("mysql");
 
 ***
 
-#### `public Database(string connectionString, IProvider provider)`
+#### `public Database(string connectionString, IProvider provider, IMapper defaultMapper = null)`
 
-This constructor is the most flexible when compared with the others. The flexibility is due to acceptance of an IProvider instance. IProvider is the interface that all built-in DB providers inherit. This means that using this constructor, one can provide their own DB provider, perhaps supporting an unsupported DB type, or their own customised DB type by extending one of the built-in providers.  
-
+This constructor is the one of the more flexible when compared with the others. The flexibility is due to acceptance of a a provider and optional default mapper. The IProvider is the interface that all built-in DB providers inherit. This means that using this constructor, one can provide their own DB provider, perhaps supporting an unsupported DB type, or their own customised DB type by extending one of the built-in providers. Or simply, to have absolute control. 
 
 > Sample instantiation of firebird DB. (See [#210](/CollaboratingPlatypus/PetaPoco/issues/210), if you're interested developing it)
 
