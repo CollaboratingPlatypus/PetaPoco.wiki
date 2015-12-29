@@ -1,5 +1,4 @@
-Version 5.1:
-
+**Version 5.1:**
 * Code clean up :fire:
 * Documentation :fire:
 * Set up xUnit integration/unit tests infrastructure
@@ -25,19 +24,18 @@ Version 5.1:
 * Configurable convention mapping :white_check_mark:
 * Fluent configuration :white_check_mark:
 
-Version 5.5:
-
- * More hooks (events)
+**Version 5.5:**
  * Add Async support
+
+**Version 6:**
+ * ASP.NET 5 (inc coreclr) (AKA VNext)
+
+**Version 6.5:**
+ * More hooks (events)
  * Glimpse
  * Mini profiler
 
-Version 6:
-
- * ASP.NET 5 (inc coreclr) (AKA VNext)
-
-Version 7:
-
+**Version 7:**
  * Add pref testing
  * Identify and fix pref issues
  * Mapping rework (Attribute/Convention)
