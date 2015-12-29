@@ -18,7 +18,7 @@ Generic tests must be easily be run against all supported DBs. Only DB specific 
 When adding a model (AKA entity/poco) ensure corresponding DDL scripts have been modified to include the new model.
 
 Solution layout
-![](Image/PetaPocoIntegrationTestsProjectLayout.png) 
+![](Images/PetaPocoIntegrationTestsProjectLayout.png) 
 
 ## Test file layout
 
