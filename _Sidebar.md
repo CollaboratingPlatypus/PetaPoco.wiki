@@ -10,22 +10,23 @@
 
 [Fluent configuration](Fluent-Configuration)
 
-[Mapping entities](Mapping-Entities)
+~~[Mapping entities](Mapping-Entities)~~
 
-[Inserting](Inserting)
+~~[Inserting](Inserting)~~
 
-[Updating](Updating)
+~~[Updating](Updating)~~
 
-[Saving](Saving)
+~~[Saving](Saving)~~
 
-[Querying](Querying)
+~~[Querying](Querying)~~
 
-[T4 Template Poco Builder](T4-Template-Poco-Builder)
+~~[T4 Template Poco Builder](T4-Template-Poco-Builder)~~
+
 # Contributors
 
 [Contributing] (https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/contributing.md)
 
-[Unit test guidelines](Unit-Testing-Guidelines)
+~~[Unit test guidelines](Unit-Testing-Guidelines)~~
 
 [Integration test guidelines](Integration-Testing-Guidelines)
 
