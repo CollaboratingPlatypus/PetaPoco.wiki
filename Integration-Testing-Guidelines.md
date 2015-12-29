@@ -1,4 +1,4 @@
-Integration tests are testing PetaPoco as a whole (plus minor other situations). Our primary purpose for having integration tests is so that we can ensure the consumer that PetaPoco works as a whole against the supported DB of their choosing. Additionally, it helps us know that with each release we haven't introduce bugs within the test coverage. Ultimately this leads to a more stable product and means happier developers!
+Integration tests are testing PetaPoco as a whole (plus minor other situations). Our primary purpose for having integration tests is so that we can ensure the consumer that PetaPoco works as a whole against the supported DB of their choosing. Additionally, it helps us know that with each release we haven't introduce bugs within the test coverage. Ultimately, this leads to a more stable product and means happier developers!
 
 Sometimes choosing between integration testing and unit tests isn't so easy see, so these are the PetaPoco guidelines for deciding.
 
