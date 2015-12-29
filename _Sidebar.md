@@ -29,6 +29,6 @@
 
 [Integration test guidelines](Integration-Testing-Guidelines)
 
-[Building](Building)
+[Building and Development](Building-and-Development)
 
 [Joing the team](Joining-The-Team)
