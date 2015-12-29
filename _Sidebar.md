@@ -26,7 +26,7 @@
 
 [Contributing] (https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/contributing.md)
 
-~~[Unit test guidelines](Unit-Testing-Guidelines)~~
+[Unit test guidelines](Unit-Testing-Guidelines)
 
 [Integration test guidelines](Integration-Testing-Guidelines)
 
