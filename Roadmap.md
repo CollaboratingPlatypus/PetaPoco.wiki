@@ -22,8 +22,8 @@ Version 5.1:
 * Expose more internals to allow custom DB Providers :white_check_mark:
 * Add easier construction options :white_check_mark:
 * Support more IsNew entity types :white_check_mark:
-* Configurable convention mapping :fire:
-* Fluent configuration :fire:
+* Configurable convention mapping :white_check_mark:
+* Fluent configuration :white_check_mark:
 
 Version 5.5:
 
