@@ -10,7 +10,7 @@
 
 [Fluent configuration](Fluent-Configuration)
 
-~~[Mapping entities](Mapping-Entities)~~
+[Mapping entities](Mapping-Entities)
 
 ~~[Inserting](Inserting)~~
 
