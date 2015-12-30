@@ -11,7 +11,7 @@ public class Article
 }
 ```
 
-> For more information about mapping entities, see [mapping](Mapping)
+> For more information about mapping entities, see [mapping entities](Mapping-Entities)
 
 
 ## Create an instance of PetaPoco
