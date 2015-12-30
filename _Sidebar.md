@@ -20,7 +20,7 @@
 
 ~~[Querying](Querying)~~
 
-~~[T4 Template Poco Builder](T4-Template-Poco-Builder)~~
+[T4 Template Poco Builder](T4-Template-Poco-Builder)
 
 # Contributors
 
