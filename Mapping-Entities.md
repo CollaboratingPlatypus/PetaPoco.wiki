@@ -101,7 +101,11 @@ Is an attribute which can decorate a poco property to ensure PetaPoco does not m
 
 ## Global mapper registrations
 
+WIP :fire:
+
 ## Default mapper per PetaPoco instance
+
+WIP :fire:
 
 ## Roll your own mapper
 
