@@ -31,14 +31,15 @@ The convention mapper carry overs the conventions used by standard mapper, but t
 
 When mapping the [table info](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/Core/TableInfo.cs), the convention mapper will first try and find a `TableNameAttribute` for the DB table name, or when not found the table name will be the `Type.Name`, with the `Type.Name` value being passed passed through the `InflectTableName` hook (by convention does nothing). Next the mapper will then look for a `PrimaryKeyAttribute` to get the primary key column name, auto increment flag and optional sequence name (Oracle). When no `PrimaryKeyAttribute` can be found, it will try and find the first Poco property fitting the the naming format (casing does not matter) `Id`, `Type.Name + "Id" or `Type.Name + "_Id". Should a property fitting this naming convention be found, the `PropertyInfo.Name` is passed through the `InflectColumnName` (by convention does nothing) hook and used as the DB table column name. The property is then passed through the `IsPrimaryKeyAutoIncrement` for a decision of whether the column is an auto incrementing column or not, which by convention will be true if the `PropertyInfo.PropertyType` is any type of these types long, ulong, int, uint, short or ushort. Lastly the property is passed through the `GetSequenceName` hook, which by convention does nothing.
 
-Pseudo code - table
+Pseudo code - map table
 
 ```
     Does type have a TableNameAttribute?
         Table name = TableNameAttribute.Value
     Else
         Table name = call.InflectTableName(Type.Name)
-    
+    Continue
+
     call.MapPrimaryKey
 ```
 
@@ -74,6 +75,39 @@ Pseduo code - Get sequence name/Inflect table name/Inflect column name
 #### Map column convention
 
 WIP :fire:
+
+When mapping the [column info](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/Core/ColumnInfo.cs), the convention mapper will first see if the parent class is decorated with the `ExplicitColumnsAttribute`. If the parent is decorated, it will then require the current property to be decorated with either the `ColumnAttribute` or `ResultColumnAttribute`, else no mapping will be produced. The mapper will see if the current property is decorated with the `IgnoreAttribute`, which when found not produce a mapping. The mapper will next map the column name by checking using the `ColumnAttribute` or `ResultColumnAttribute` value, if decorated and set, else the `PropertyInfo.Name` with the value being passed passed through the `InflectColumnName` hook (by convention does nothing). Where the property was decorated with the `ResultColumnAttribute`, the `ColumnInfo.ResultColumn` property will be flagged.
+
+Pseudo code - map column
+
+```
+    Does parent have ExplicitColumnsAttribute?
+        Does property not have either ColumnAttribute or ResultColumnAttribute?
+            End = Do not map
+        Continue
+    Continue
+
+    Dose property have IgnoreAttribute?
+        End = Do not map
+    Continue
+
+    Does property have ColumnAttribute or ResultColumnAttribute
+        Does attribute have Name value?
+            Property name = Attribute.Name
+        Else
+             Property name = call.InflectColumnName(PropertyInfo.Name)
+        Continue
+
+        Is attrbute a ResultColumnAttribute?
+             Result column = true
+    Else
+        Property name = call.InflectColumnName(PropertyInfo.Name)
+```
+
+Pseduo code - Inflect column name
+```
+    Does nothing
+```
 
 ## Mapping attributes
 
