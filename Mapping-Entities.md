@@ -74,8 +74,6 @@ Pseduo code - Get sequence name/Inflect table name/Inflect column name
 
 #### Map column convention
 
-WIP :fire:
-
 When mapping the [column info](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/Core/ColumnInfo.cs), the convention mapper will first check if the parent class is decorated with the `ExplicitColumnsAttribute`. If the parent is decorated, it will then require the current property to be decorated with either the `ColumnAttribute` or `ResultColumnAttribute`, else no mapping is produced. Then the mapper will check if the current property is decorated with the `IgnoreAttribute`, which when found will not produce a mapping. The mapper will next map the column name by checking for the `ColumnAttribute` or `ResultColumnAttribute` value, if decorated and set, else the `PropertyInfo.Name` with the value being passed passed through the `InflectColumnName` hook (by convention does nothing) will be used. Where the property was decorated with the `ResultColumnAttribute`, the `ColumnInfo.ResultColumn` property will be flagged.
 
 Pseudo code - map column
