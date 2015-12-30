@@ -155,29 +155,17 @@ The mapper class API, as it stands is:
     }
 ```
 
-**Register(Assembly assembly, IMapper mapper)**
+**Register(Assembly assembly, IMapper mapper)** Registers a mapper for all types in a specific assembly.
 
-Registers a mapper for all types in a specific assembly
+**Register(Type type, IMapper mapper)** Registers a mapper for a single POCO type.
 
-**Register(Type type, IMapper mapper)**
+**Revoke(Assembly assembly)** Remove all mappers for all types in a specific assembly.
 
-Registers a mapper for a single POCO type
+**Revoke(Type type)** Remove the mapper for a specific type.
 
-**Revoke(Assembly assembly)**
+**Revoke(IMapper mapper)** Revoke an instance of a mapper.
 
-Remove all mappers for all types in a specific assembly
-
-**Revoke(Type type)**
-
-Remove the mapper for a specific type
-
-**Revoke(IMapper mapper)**
-
-Revoke an instance of a mapper
-
-**RevokeAll()**
-
-Revokes all registered mappers.
+**RevokeAll()** Revokes all registered mappers.
 
 ## Default mapper per PetaPoco instance
 
