@@ -1,6 +1,6 @@
 Mapping entities (AKA Models/Pocos) in our opinion is super simple. However, as there's a lot of flexibility built-in, it might seem a little confusing to begin with. Please don't confuse complexity with flexibility, and because different methods of mapping suit different situations it's unlikely you'll use everything. Pick what works for you and the project. Most of on the time, simple turn-key convention mapping will work for you!
 
-_Note: The Standard mapper has been replaced with newer Convention mapper (Regression tests in-place). The primary reason for it's replacement is to support more scenarios and not rely on inheritance to alter its functionality. The Standard mapper will continue to be shipped, however, we suggest a look at the newer convention mapper as it may simplify your existing code._
+_Note: The Standard mapper has been replaced with newer Convention mapper (Regression tests in-place). The primary reason for the replacement is so that more scenarios can be supported without needing inheritance/roll own to alter functionality. The Standard mapper will continue to be shipped and supported. However, we suggest a look at the newer convention mapper as it may simplify existing code._
 
 A few common questions:
 
@@ -12,29 +12,29 @@ A few common questions:
 
 ## Convention mapper
 
-Convention mapper honours the standard mapper conventions, but the key difference is that the convention is configurable. Having a easily configurable convention mapper fits nicely with [fluent configuration](Fluent-Configuration). For instance, the convention mapper makes altering the convention for PostgreSQL very simple. 
+The convention mapper carry overs the conventions used by standard mapper, but the key difference is that the convention is now configurable. Having a easily configurable convention mapper fits nicely with [fluent configuration](Fluent-Configuration). For example, the convention mapper makes altering the convention for PostgreSQL very simple. 
 
 ```c#
     .UsingDefaultMapper<ConventionMapper>(m =>
     {
-        // produces order_lines
+        // OrderLine becomes order_lines
         m.InflectTableName = (inflector, tn) => inflector.Pluralise(inflector.Underscore(tn));
 
-        // produces order_line_id
+        // OrderLineId becomes order_line_id
         m.InflectColumnName = (inflector, cn) => inflector.Underscore(cn);
     })
 ```
 
-### Convention mapper's default convention
+### Convention mapper default convention
 
 #### Map table convention
 
-To map the table info, the convention mapper will try first to find the `TableNameAttribute` to get the name, else the fallback will be the `Type.Name`, with the `Type.Name` value being passed passed through the `InflectTableName` hook (by convention does nothing). Next the mapper will then look for the `PrimaryKeyAttribute` attribute to get the column name, auto increment flag and optional sequence name. If no `PrimaryKeyAttribute` is found, the fallback is to find the first column fitting the the naming format (casing does not matter) of `Id`, `Type.Name + "Id" or `Type.Name + "_Id". Where a property fitting the naming convention is found, the `PropertyInfo.Name` is passed through the `InflectColumnName` (by convention does nothing) hook and used as the column name. It is then passed through the `IsPrimaryKeyAutoIncrement` to decided if the column an auto increment or not, which by convention will be true if the `PropertyInfo.PropertyType` is any type of long, ulong, int, uint, short or ushort. Lastly the it is then passed through the `GetSequenceName` hook, which by convention does nothing.
+When mapping the [table info](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/Core/TableInfo.cs), the convention mapper will first try and find a `TableNameAttribute` for the DB table name, or when not found the table name will be the `Type.Name`, with the `Type.Name` value being passed passed through the `InflectTableName` hook (by convention does nothing). Next the mapper will then look for a `PrimaryKeyAttribute` to get the primary key column name, auto increment flag and optional sequence name (Oracle). When no `PrimaryKeyAttribute` can be found, it will try and find the first Poco property fitting the the naming format (casing does not matter) `Id`, `Type.Name + "Id" or `Type.Name + "_Id". Should a property fitting this naming convention be found, the `PropertyInfo.Name` is passed through the `InflectColumnName` (by convention does nothing) hook and used as the DB table column name. The property is then passed through the `IsPrimaryKeyAutoIncrement` for a decision of whether the column is an auto incrementing column or not, which by convention will be true if the `PropertyInfo.PropertyType` is any type of these types long, ulong, int, uint, short or ushort. Lastly the property is passed through the `GetSequenceName` hook, which by convention does nothing.
 
 Pseudo code - table
 
 ```
-    Does type have TableNameAttribute?
+    Does type have a TableNameAttribute?
         Table name = TableNameAttribute.Value
     Else
         Table name = call.InflectTableName(Type.Name)
@@ -42,14 +42,14 @@ Pseudo code - table
     call.MapPrimaryKey
 ```
 
-Pseduo code - primary key
+Pseduo code - map primary key
 
 ```
-    Does property have PrimaryKeyAttribute?
+    Does property have a PrimaryKeyAttribute?
         Primary Key = PrimaryKeyAttribute.Value
         Auto Increment = PrimaryKeyAttribute.AutoIncrement
         Sequence Name = PrimaryKeyAttribute.SequenceName
-    Else Does any property match "Id", Type.Name + "Id" or Type.Name + "_Id"
+    Else does any property match "Id", Type.Name + "Id" or Type.Name + "_Id"
         Primary Key = call.InflectTableName(PropertyInfo.Name)             
         Auto Increment = call.IsPrimaryKeyAutoIncrement(PropertyInfo.PropertyType)
         Sequence Name = call.GetSequenceName(Type, PropertyInfo)
@@ -60,10 +60,10 @@ Pseduo code - primary key
 Pseduo code - is primary key auto increment
 
 ```
-    Is property type any of Long, ULong, Int, UInt, Short or UShort
-        Yes
+    Is property type any of theses Long, ULong, Int, UInt, Short or UShort
+        Yes - is auto increment
     Else
-        No
+        No - no is not auto increment
 ```
 
 Pseduo code - Get sequence name/Inflect table name/Inflect column name
@@ -83,11 +83,11 @@ Is an attribute, which when applied to a Poco class, specifies the the DB table 
 
 **PrimaryKey**
 
-Is an attribute which can decorate a poco property as the primary key column. Additionally, specifies whether the column is auto incrementing and the optional sequence name for Oracle sequence columns.
+Is an attribute, which when applied to a Poco class, specifies primary key column. Additionally, specifies whether the column is auto incrementing and the optional sequence name for Oracle sequence columns.
 
 **ExplicitColumns**
 
-Is an attribute which, when applied to a Poco class, states all columns must be explicitly mapped using either a Column or ResultColumn attribute.
+Is an attribute which, when applied to a Poco class, states all columns must be explicitly mapped using either the Column or ResultColumn attribute.
 
 **Column**
 
@@ -95,11 +95,13 @@ Is an attribute which can decorate a Poco property to mark the property as a col
 
 **ResultColumn**
 
-Is an attribute which can decorate a poco property as a result only column. A result only column is a column that is only populated in queries and is not used for updates or inserts operations.
+Is an attribute which can decorate a Poco property as a result only column. A result only column is a column that is only populated in queries and is not used for updates or inserts operations.
+
+_Note: when no column name is supplier and the Convention mapper is being used, the property name is passed through the `InflectColumnName` hook._
 
 **Ignore**
 
-Is an attribute which can decorate a poco property to ensure PetaPoco does not map but ignores the column.
+Is an attribute which can decorate a Poco property to ensure PetaPoco does not map column, and therefore ignores the column.
 
 ## Global mapper registrations
 
@@ -124,11 +126,11 @@ The contract as it stands:
 
 **GetTableInfo**
 
-For this method, you return a TableInfo object populated using the details for the given poco type. Return null if the mapper cannot map the given poco.
+For this method, you return a TableInfo object populated using the details for the given Poco type. Return null if the mapper cannot map the given poco.
 
 **GetColumnInfo**
 
-For this method, you return a ColumnInfo object populated using the details for the given poco column. A handy tip to get the parent poco's type `pocoProperty.DeclaringType`. Return null if the column for the given poco should not be mapped.
+For this method, you return a ColumnInfo object populated using the details for the given Poco column. A handy tip to get the parent poco's type `pocoProperty.DeclaringType`. Return null if the column for the given Poco should not be mapped.
 
 **GetFromDbConverter** and **GetToDbConverter**
 
