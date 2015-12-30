@@ -137,15 +137,57 @@ Is an attribute which can decorate a Poco property to ensure PetaPoco does not m
 
 ## Global mapper registrations
 
-WIP :fire:
+The global `Mapper` class is a static helper class which is used to register mappings in a global manner. Any global registered mapping overrides a PetaPoco's instance default mapper (See below [Default mapper per PetaPoco instance
+](Mapping-Entities#default-mapper-per-petapoco-instance).
+
+The mapper class API, as it stands is:
+
+``` c#
+    public static class Mappers
+    {
+        public static void Register(Assembly assembly, IMapper mapper)
+        public static void Register(Type type, IMapper mapper)
+    
+        public static void Revoke(Assembly assembly)
+        public static void Revoke(Type type)
+        public static void Revoke(IMapper mapper)
+        public static void RevokeAll()
+    }
+```
+
+**Register(Assembly assembly, IMapper mapper)**
+
+Registers a mapper for all types in a specific assembly
+
+**Register(Type type, IMapper mapper)**
+
+Registers a mapper for a single POCO type
+
+**Revoke(Assembly assembly)**
+
+Remove all mappers for all types in a specific assembly
+
+**Revoke(Type type)**
+
+Remove the mapper for a specific type
+
+**Revoke(IMapper mapper)**
+
+Revoke an instance of a mapper
+
+**RevokeAll()**
+
+Revokes all registered mappers.
 
 ## Default mapper per PetaPoco instance
 
-WIP :fire:
+When using the [fluent configuration](Fluent-Configuration) or the [constructor](Ways-to-instantiate-PetaPoco) which accepts and instance of [IMapper](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/Core/IMapper.cs), a PetaPoco consumer is able to control the default mapper. Put simply, the default mapper is the mapper which is used when no mapper has been registered for the Poco (See above [Global mapper registrations](Mapping-Entities#global-mapper-registrations). 
+
+If no default mapper is supplied, the default mapper PetaPoco will use is the Convention mapper (without modification).
 
 ## Roll your own mapper
 
-To create your own mapper, you'll need to extend the IMapper interface. 
+To create your own mapper, you'll need to extend the [IMapper](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/Core/IMapper.cs) interface. 
 
 The contract as it stands:
 
@@ -170,7 +212,7 @@ For these methods, the implementer may apply any conversions to/from DB types/Po
 
 Checkout [SqliteDBTestProvider](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco.Tests.Integration/Databases/Sqlite/SqliteDBTestProvider.cs) as an example. Another good example is the [ConventionMapper ](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/Core/ConventionMapper.cs)
 
-## Example pocos/mappings
+## Example Pocos/Mappings
 
 ``` c#
     public class Note
