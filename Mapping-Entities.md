@@ -1,6 +1,6 @@
-Mapping entities (AKA Models/Pocos) in our opinion is super simple. However, as there's a lot of flexibility built-in, it might seem a little confusing to begin with. Please don't confuse complexity with flexibility, and because different methods of mapping suit different situations it's unlikely you'll use everything. Pick what works for you and the project. Most of on the time, simple convention mapping will work for you!
+Mapping entities (AKA Models/Pocos) in our opinion is super simple. However, as there's a lot of flexibility built-in, it might seem a little confusing to begin with. Please don't confuse complexity with flexibility, and because different methods of mapping suit different situations it's unlikely you'll use everything. Pick what works for you and the project. Most of on the time, simple turn-key convention mapping will work for you!
 
-Note: The Standard mapper has been replaced with newer Convention mapper (Regression tests in-place). The primary reason for it's replacement is to support more scenarios and not rely on inheritance to alter its functionality. The Standard mapper will continue to be shipped, however, we suggest a look at the newer convention mapper as it may simplify your existing code.
+_Note: The Standard mapper has been replaced with newer Convention mapper (Regression tests in-place). The primary reason for it's replacement is to support more scenarios and not rely on inheritance to alter its functionality. The Standard mapper will continue to be shipped, however, we suggest a look at the newer convention mapper as it may simplify your existing code._
 
 A few common questions:
 
