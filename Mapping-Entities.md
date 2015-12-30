@@ -73,6 +73,8 @@ Pseduo code - Get sequence name/Inflect table name/Inflect column name
 
 #### Map column convention
 
+WIP :fire:
+
 ## Mapping attributes
 
 **TableName**
