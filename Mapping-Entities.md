@@ -77,15 +77,27 @@ Pseduo code - Get sequence name/Inflect table name/Inflect column name
 
 **TableName**
 
+Is an attribute, which when applied to a Poco class, specifies the the DB table name which it maps to.
+
 **PrimaryKey**
+
+Is an attribute which can decorate a poco property as the primary key column. Additionally, specifies whether the column is auto incrementing and the optional sequence name for Oracle sequence columns.
 
 **ExplicitColumns**
 
+Is an attribute which, when applied to a Poco class, states all columns must be explicitly mapped using either a Column or ResultColumn attribute.
+
 **Column**
+
+Is an attribute which can decorate a Poco property to mark the property as a column. It may also optionally supply the DB column name. 
 
 **ResultColumn**
 
+Is an attribute which can decorate a poco property as a result only column. A result only column is a column that is only populated in queries and is not used for updates or inserts operations.
+
 **Ignore**
+
+Is an attribute which can decorate a poco property to ensure PetaPoco does not map but ignores the column.
 
 ## Global mapper registrations
 
