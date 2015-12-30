@@ -126,16 +126,17 @@ The contract as it stands:
 
 **GetTableInfo**
 
-For this method, you return a TableInfo object populated using the details for the given Poco type. Return null if the mapper cannot map the given poco.
+For this method, the implementer must a TableInfo object populated using the details for the given Poco type, or null if the mapper cannot map the given Poco type.
 
 **GetColumnInfo**
 
-For this method, you return a ColumnInfo object populated using the details for the given Poco column. A handy tip to get the parent poco's type `pocoProperty.DeclaringType`. Return null if the column for the given Poco should not be mapped.
+For this method, the implementer must return a ColumnInfo object populated using the details for the given Poco column or null. A handy tip to get the parent poco's type is `pocoProperty.DeclaringType`. The returning of null means the column is not mapped.
 
 **GetFromDbConverter** and **GetToDbConverter**
 
-For these methods, you may apply any conversions to/from DB types/Poco types. For instance, in Sqlite all numbers are stored as longs. In addition, there's no real support for DateTime, and  due to these restriction, it may be easier to store the value as DateTime.Ticks. Given all numbers are stored as longs, a conversion step to and from is required and both the `GetFromDbConverter` and `GetToDbConverter` participate in fulfilling this. Checkout 
-[SqliteDBTestProvider](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco.Tests.Integration/Databases/Sqlite/SqliteDBTestProvider.cs) as an example. Another good example is the [ConventionMapper ](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/Core/ConventionMapper.cs)
+For these methods, the implementer may apply any conversions to/from DB types/Poco types. For instance, in Sqlite all numbers are stored as longs. In addition, there's no real support for DateTime, so it can be easier to store the value as number using the `DateTime.Ticks`. Given that all numbers are stored as longs, a conversion step to and from is required and both the `GetFromDbConverter` and `GetToDbConverter` participate in fulfilling this. 
+
+Checkout [SqliteDBTestProvider](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco.Tests.Integration/Databases/Sqlite/SqliteDBTestProvider.cs) as an example. Another good example is the [ConventionMapper ](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/Core/ConventionMapper.cs)
 
 ## Example pocos/mappings
 
