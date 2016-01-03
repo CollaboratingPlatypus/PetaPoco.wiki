@@ -21,37 +21,11 @@ Version 5.1.84 or greater does not require a [DbProviderFactory](https://msdn.mi
 
 _**Note:** Users of the T4 templates will still require a DbProviderFactory registration, a valid .net provider name and the additional GAC registration of their selected SQL client. For more detailed instructions for the T4 template usage, please read the top of the [T4 include file](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/T4%20Templates/PetaPoco.Core.ttinclude)._
 
-## Provider names
-
-Valid provider names are:
-
-|Provider|Accepted provider names|
----------|-----------------------|
-|MySqlDatabaseProvider|MySql, MySql.Data.MySqlClient|
-|PostgreSQLDatabaseProvider|Npgsql, pgsql|
-|SQLiteDatabaseProvider|SQLite, System.Data.SQLite|
-|SqlServerCEDatabaseProviders|SqlServerCe, SqlCeConnection, System.Data.SqlServerCe.4.0|
-|OracleDatabaseProvider|Oracle, Oracle.ManagedDataAccess.Client|
-|SqlServerDatabaseProvider (Default)|SqlServer, System.Data.SqlClient|
-
-> Sample provider name in use.
-
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<configuration>
-  <connectionStrings>
-    <add name="SomeName" connectionString="SomeConnectionString" providerName="Npgsql"/>
-  </connectionStrings>
-</configuration>
-```
-
-_**Note:** the casing of the provider name does not matter._
-
 ## Fluent configuration constructor
 
 #### `public Database(IBuildConfiguration configuration)`
 
-PetaPoco supports [fluent configuration](Fluent-Configuration) and is the easiest way to configure and create PetaPoco instances. Please read the [fluent configuration](Fluent-Configuration) documentation for more information.
+PetaPoco supports [fluent configuration](Fluent-Configuration) and is the easiest way to configure and create PetaPoco instances. Please read the [documentation](Fluent-Configuration) for more information.
 
 ## Traditional constructors
 
@@ -136,3 +110,29 @@ public class CustomSqlServerDatabaseProvider : SqlServerDatabaseProvider
 var connectionString = ConfigurationManager.ConnectionStrings[0].ConnectionString;
 var db = new Database(connectionString, new CustomSqlServerDatabaseProvider());
 ```
+
+## Provider names
+
+Valid provider names are:
+
+|Provider|Accepted provider names|
+---------|-----------------------|
+|MySqlDatabaseProvider|MySql, MySql.Data.MySqlClient|
+|PostgreSQLDatabaseProvider|Npgsql, pgsql|
+|SQLiteDatabaseProvider|SQLite, System.Data.SQLite|
+|SqlServerCEDatabaseProviders|SqlServerCe, SqlCeConnection, System.Data.SqlServerCe.4.0|
+|OracleDatabaseProvider|Oracle, Oracle.ManagedDataAccess.Client|
+|SqlServerDatabaseProvider (Default)|SqlServer, System.Data.SqlClient|
+
+> Sample provider name in use.
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <connectionStrings>
+    <add name="SomeName" connectionString="SomeConnectionString" providerName="Npgsql"/>
+  </connectionStrings>
+</configuration>
+```
+
+_**Note:** the casing of the provider name does not matter._
