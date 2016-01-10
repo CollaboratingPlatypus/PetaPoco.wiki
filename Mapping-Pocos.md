@@ -1,4 +1,4 @@
-Mapping entities (AKA Models/Pocos) in our opinion is super simple. However, as there's a lot of flexibility built-in, it might seem a little confusing to begin with. Please don't confuse complexity with flexibility, and because different methods of mapping suit different situations it's unlikely you'll use everything. Pick what works for you and the project. Most of on the time, simple turn-key convention mapping will work for you!
+Mapping Pocos (AKA Models/Entities) in our opinion is super simple. However, as there's a lot of flexibility built-in, it might seem a little confusing to begin with. Please don't confuse complexity with flexibility, and because different methods of mapping suit different situations it's unlikely you'll use everything. Pick what works for you and the project. Most of on the time, simple turn-key convention mapping will work for you!
 
 _Note: The Standard mapper has been replaced with newer Convention mapper (Regression tests in-place). The primary reason for the replacement is so that more scenarios can be supported without needing inheritance/roll own to alter functionality. The Standard mapper will continue to be shipped and supported. However, we suggest a look at the newer convention mapper as it may simplify existing code._
 
@@ -138,7 +138,7 @@ Is an attribute which can decorate a Poco property to ensure PetaPoco does not m
 ## Global mapper registrations
 
 The global `Mapper` class is a static helper class which is used to register mappings in a global manner. Any global registered mapping overrides a PetaPoco's instance default mapper (See below [Default mapper per PetaPoco instance
-](Mapping-Entities#default-mapper-per-petapoco-instance).
+](Mapping-Pocos#default-mapper-per-petapoco-instance).
 
 The mapper class API, as it stands is:
 
@@ -169,7 +169,7 @@ The mapper class API, as it stands is:
 
 ## Default mapper per PetaPoco instance
 
-When using the [fluent configuration](Fluent-Configuration) or the [constructor](Ways-to-instantiate-PetaPoco) which accepts and instance of [IMapper](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/Core/IMapper.cs), a PetaPoco consumer is able to control the default mapper. Put simply, the default mapper is the mapper which is used when no mapper has been registered for the Poco (See above [Global mapper registrations](Mapping-Entities#global-mapper-registrations). 
+When using the [fluent configuration](Fluent-Configuration) or the [constructor](Ways-to-instantiate-PetaPoco) which accepts and instance of [IMapper](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/Core/IMapper.cs), a PetaPoco consumer is able to control the default mapper. Put simply, the default mapper is the mapper which is used when no mapper has been registered for the Poco (See above [Global mapper registrations](Mapping-Pocos#global-mapper-registrations). 
 
 If no default mapper is supplied, the default mapper PetaPoco will use is the Convention mapper (without modification).
 
