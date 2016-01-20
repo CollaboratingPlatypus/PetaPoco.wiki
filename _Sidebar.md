@@ -12,6 +12,8 @@
 
 [Mapping Pocos](Mapping-Pocos)
 
+~~[Transactions](Transaction)~~
+
 ~~[Inserting](Inserting)~~
 
 ~~[Updating](Updating)~~
