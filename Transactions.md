@@ -50,7 +50,7 @@ using (var transaction = db.GetTransaction())
 }
 ```
 
-### Ambient transaction
+### Ambient transactions
 
 ```
 var config = DatabaseConfiguration
