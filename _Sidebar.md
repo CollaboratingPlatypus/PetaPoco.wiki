@@ -12,7 +12,7 @@
 
 [Mapping Pocos](Mapping-Pocos)
 
-~~[Transactions](Transaction)~~
+[Transactions](Transactions)
 
 ~~[Inserting](Inserting)~~
 
