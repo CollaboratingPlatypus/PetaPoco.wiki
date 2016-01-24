@@ -53,8 +53,7 @@ using (var transaction = db.GetTransaction())
 ### Ambient transactions
 
 ```
-var config = DatabaseConfiguration
-               .Build()
+var config = DatabaseConfiguration.Build()
                .UsingCommandTimeout(180);
 
 using (TransactionScope scope = new TransactionScope())
