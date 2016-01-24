@@ -14,7 +14,7 @@
  * Query
  * Fetch
  * Page
- * Query (LINQ inspired)
+ * Query (LINQ inspired) :white_check_mark:
  * Execute :white_check_mark:
 * Integration tests for T4 template
 * Extract interface of Database (Help make usage unit testing easier) :white_check_mark:
