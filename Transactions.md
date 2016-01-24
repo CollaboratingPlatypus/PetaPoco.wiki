@@ -6,6 +6,7 @@ PetaPoco supports all forms of ADO.net transactions and includes its own dept tr
 
 ```
 var db = config
+         .Build()
          .UsingConnectionString("cs")
          .UsingProvider<SqlServerDatabaseProvider>()
          .UsingIsolationLevel(IsolationLevel.Chaos)
