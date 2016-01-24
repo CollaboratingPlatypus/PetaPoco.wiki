@@ -22,7 +22,7 @@
 
 ~~[Querying](Querying)~~
 
-~~[Querying LINQ Style](Querying-LINQ-Style)~~
+[Querying LINQ Style](Querying-LINQ-Style)
 
 [T4 Template Poco Builder](T4-Template-Poco-Builder)
 
