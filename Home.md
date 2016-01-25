@@ -4,7 +4,7 @@
 
 PetaPoco is a tiny, fast, easy to use micro-ORM for .NET and Mono. It is adored by many due the simple nature and ease of use for which PetaPoco represents. PetaPoco is the go-to micro-ORM and an essential utility in any decent developer’s toolkit.
 
-Take five minutes to try PetaPoco, I’m sure you’re going to love it.
+Take five minutes to try PetaPoco, you’re going to love it.
 
 [Quick start](Quick-Start)
 
