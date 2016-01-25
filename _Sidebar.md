@@ -30,9 +30,9 @@
 
 [Contributing] (https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/contributing.md)
 
-[Unit test guidelines](Unit-Testing-Guidelines)
+[Unit Test Guidelines](Unit-Testing-Guidelines)
 
-[Integration test guidelines](Integration-Testing-Guidelines)
+[Integration Test Guidelines](Integration-Testing-Guidelines)
 
 [Building and Development](Building-and-Development)
 
