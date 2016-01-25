@@ -1,6 +1,7 @@
-Unit tests are testing a component within PetaPoco or two components interacting with each other (careful here as it might be an integration test you're after). Our primary purpose for having unit tests is so that we can ensure the consumer that we take pride and care with our code and actively not take steps to break functionality or introduce bugs. Additionally, it helps us know that with each release we haven't introduce bugs within the test coverage. Ultimately, this leads to a more stable product and means happier developers!
+Unit tests ensure developers and consumers alike that we take pride in our code and take steps to avoid breaking existing functionality or introducing new bugs. These tests confirm that each unit/component performs as expected, or that two components interact with each other correctly. We believe broad test coverage leads to a more stable product and happier developers!
 
-Sometimes choosing between integration testing and unit tests isn't so easy see, so these are the PetaPoco guidelines for deciding.
+Where multiple components are concerned one must make certain they do not actually require an integration.
+Sometimes choosing between integration testing and unit tests isn't so easy see, so these are the PetaPoco guidelines for deciding. 
 
 Unit testing if:
 
