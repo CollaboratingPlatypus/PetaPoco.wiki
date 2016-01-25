@@ -28,7 +28,7 @@
  * Add Async support
 
 **Version 6:**
- * ASP.NET 5 (inc coreclr) (AKA VNext)
+ * .NET Core 1.0 (AKA VNext, AKA ASP.NET 5)
 
 **Version 6.5:**
  * More hooks (events)
