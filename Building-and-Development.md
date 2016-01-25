@@ -1,8 +1,8 @@
-There's only a few got-chas with PetaPoco solution. However, all in all, nothing anybody should worry about.
+There's only a few got-chas with PetaPoco the solution; nothing anybody should be too concerned with.
 
 ## IDE
 
-We develop and build locally using VS 2015. If you don't have VS 2015 there's the free [community edition](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx) which is available for download. 
+We develop and build locally using VS 2015. If you don't own VS 2015 there's the free [community edition](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx) which is available for download. 
 
 ## Additional developer machine software 
 
