@@ -36,4 +36,4 @@
 
 [Building and Development](Building-and-Development)
 
-[Joing the team](Joining-The-Team)
+[Joining the team](Joining-The-Team)
