@@ -1,4 +1,4 @@
-PetaPoco supports all forms of ADO.net transactions and includes its own dept tracking (nesting) transaction support. 
+PetaPoco supports all forms of ADO.NET transactions and includes its own depth tracking (nesting) transaction support. 
 
 ## Isolation Levels
 
@@ -18,7 +18,7 @@ var db = config.Build()
 
 ## Transactions
 
-### PetaPoco dept tracking transactions
+### PetaPoco depth tracking transactions
 
 ```
 var db = new Database();
@@ -37,7 +37,7 @@ catch (Exception e)
 }
 ```
 
-### PetaPoco dept tracking transactions with using syntax
+### PetaPoco depth tracking transactions with using syntax
 
 ```
 var db = new Database();
