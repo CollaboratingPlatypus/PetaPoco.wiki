@@ -1,4 +1,4 @@
-Integration tests are testing PetaPoco as a whole (plus minor other situations). Our primary purpose for having integration tests is so that we can ensure the consumer that PetaPoco works as a whole against the supported DB of their choosing. Additionally, it helps us know that with each release we haven't introduce bugs within the test coverage. Ultimately, this leads to a more stable product and means happier developers!
+Integration tests are testing PetaPoco as a whole (plus other minor situations). Our primary purpose for having integration tests is so that we can ensure the consumer that PetaPoco works as a whole against the supported DB of their choosing. Additionally, it helps us know that with each release we haven't introduced bugs within the test coverage. Ultimately, this leads to a more stable product and means happier developers!
 
 Sometimes choosing between integration testing and unit tests isn't so easy see, so these are the PetaPoco guidelines for deciding.
 
@@ -15,7 +15,7 @@ Regarding point 4. Yes we know that mocks/stubs/abstractions/xyz could achieve t
 
 Generic tests must be easily be run against all supported DBs. Only DB specific tests should be limited to a particular DB type. Please refer to existing integration tests to see how we achieve this goal.
 
-When adding a model (AKA entity/poco) ensure corresponding DDL scripts have been modified to include the new model.
+When adding a model (AKA entity/POCO) ensure corresponding DDL scripts have been modified to include the new model.
 
 Solution layout
 
