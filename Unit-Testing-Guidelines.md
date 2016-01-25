@@ -1,6 +1,6 @@
 Unit tests ensure developers and consumers alike that we take pride in our code and take steps to avoid breaking existing functionality or introducing new bugs. These tests confirm that each unit/component performs as expected, or that two components interact with each other correctly. We believe broad test coverage leads to a more stable product and happier developers!
 
-Where multiple components are concerned one must make certain they do not actually require an integration.
+Where multiple components are concerned one must make certain they do not actually require an integration test.
 Sometimes choosing between integration testing and unit tests isn't so easy see, so these are the PetaPoco guidelines for deciding. 
 
 Unit testing if:
