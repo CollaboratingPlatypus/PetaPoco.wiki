@@ -10,12 +10,12 @@ Take five minutes to try PetaPoco, you’re going to love it.
 
 ## The name
 
-So, what's with the name? When [Brad Robinson](http://www.toptensoftware.com/) created PetaPoco back 2011, he decided to name PetaPoco after the [peta- units of measurement](https://en.wikipedia.org/wiki/Peta-). For the why, I think it's best to quote his blog "_Well if [Massive](https://github.com/FransBouma/Massive) is massive, this is "Peta" massive (it's now over 1,500 lines after all) and since it works with "Poco"s ... "PetaPoco" seemed like a fun name!!_". 
+So, what's with the name? When [Brad Robinson](http://www.toptensoftware.com/) created PetaPoco back 2011, he decided to name PetaPoco after the [peta- units of measurement](https://en.wikipedia.org/wiki/Peta-). For the why, I think it's best to quote his blog "_Well if [Massive](https://github.com/FransBouma/Massive) is massive, this is "Peta" massive (it's now over 1,500 lines after all) and since it works with "POCO"s ... "PetaPoco" seemed like a fun name!!_". 
 
 ## Flavours
 
 PetaPoco is available in three main flavours:
 
-* **NuGet Peta** - <https://www.nuget.org/packages/PetaPoco/> - A single file include with [T4 text templates](https://msdn.microsoft.com/en-us/library/bb126445.aspx) to automatically build your pocos for you.
+* **NuGet Peta** - <https://www.nuget.org/packages/PetaPoco/> - A single file include with [T4 text templates](https://msdn.microsoft.com/en-us/library/bb126445.aspx) to automatically build your POCOs for you.
 * **NuGet Peta Core** - <https://www.nuget.org/packages/PetaPoco.Core/> - A single file include.
 * **NuGet Peta Core** Compiled - <https://www.nuget.org/packages/PetaPoco.Core.Compiled/> - A compiled version which your project references.
