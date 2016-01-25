@@ -1,6 +1,6 @@
 Fluent configuration is new feature of PetaPoco. Its design focus was on ease of use and powerful configuration possibilities. Using the traditional constructors, one would have to instantiate then possibly configure each PetaPoco instance. With the new fluent configuration, this is all handled in an elegant manner.
 
-We believe the easiest way to explain this feature is through examples. The API is very much self-documenting and covers 100% of the configuration options. In fact, the fluent configuration API makes some of the harder parts to configure supper easy. We would suggest any new comer start with this.
+We believe the easiest way to explain this feature is through examples. The API is very much self-documenting and covers 100% of the configuration options. In fact, the fluent configuration API makes some of the harder parts of configuration super easy. We would suggest any new comer start with this.
 
 Example - Basic: Shortest path to an instance
 
@@ -24,11 +24,11 @@ var db = DatabaseConfiguration.Build()
          .UsingConnectionName("MyConnection")
          .UsingDefaultMapper<ConventionMapper>(m =>
          {
-             // produces order_line
+             // Produces order_line
              m.InflectTableName = (inflector, tn) => inflector.Underscore(tn);
              // Or for order_lines m.InflectTableName = (inflector, tn) => inflector.Pluralise(inflector.Underscore(tn));
 
-             // produces order_line_id
+             // Produces order_line_id
              m.InflectColumnName = (inflector, cn) => inflector.Underscore(cn);
          })
          .Create();
@@ -80,7 +80,7 @@ Do not build the select part for any statement missing it.
 
 **`UsingCommandTimeout(int seconds)`**
 
-When not set the `IDbCommand.CommandTimeout` is not updated, so the .net default of 30 seconds will be used.
+When not set the `IDbCommand.CommandTimeout` is not updated, so the .NET default of 30 seconds will be used.
 
     var db = DatabaseConfiguration.Build().UsingCommandTimeout(60).Create();
 
@@ -90,7 +90,7 @@ Also requires a provider to be specified by a call to any `UsingProvider` method
 
 ```c#
 var db = DatabaseConfiguration.Build()
-        .UsingConnectionString("my connection string;")
+        .UsingConnectionString("my.connection.string;")
         .UsingProvider<MySqlDatabaseProvider>()
         .Create();
 ```
@@ -119,7 +119,7 @@ var db = DatabaseConfiguration.Build()
 
 **`UsingProvider<T>()`**
 
-An instance of T will be used.
+An instance of type T will be used.
 
 ```c#
 var db = DatabaseConfiguration.Build()
@@ -130,7 +130,7 @@ var db = DatabaseConfiguration.Build()
 
 **`UsingProvider<T>(Action<T> configure)`**
 
-An instance of T will be used. The parameter `configure` will be called with the instance of T passed to it.
+An instance of type T will be used. The parameter `configure` will be called with the instance of type T passed to it.
 
 ```c#
 var db = DatabaseConfiguration.Build()
@@ -157,7 +157,7 @@ var db = DatabaseConfiguration.Build()
 
 **`UsingProvider<T>(T provider, Action<T> configure)`**
 
-Accepts a `provider` of type T. The parameter `configure` will be called with the instance of T passed to it.
+Accepts a `provider` of type T. The parameter `configure` will be called with the instance of type T passed to it.
 
 ```c#
 var db = DatabaseConfiguration.Build()
@@ -184,18 +184,18 @@ var db = DatabaseConfiguration.Build()
 
 **`UsingDefaultMapper<T>(Action<T> configure)`**
 
-An instance of T will be used. The parameter `configure` will be called with the instance of T passed to it.
+An instance of type T will be used. The parameter `configure` will be called with the instance of type T passed to it.
 
 ```c#
 var db = DatabaseConfiguration.Build()
          .UsingConnectionName("MyConnection")
          .UsingDefaultMapper<ConventionMapper>(m =>
          {
-             // produces order_line
+             // Produces order_line
              m.InflectTableName = (inflector, tn) => inflector.Underscore(tn);
              // Or for order_lines m.InflectTableName = (inflector, tn) => inflector.Pluralise(inflector.Underscore(tn));
 
-             // produces order_line_id
+             // Produces order_line_id
              m.InflectColumnName = (inflector, cn) => inflector.Underscore(cn);
          })
          .Create();
@@ -214,7 +214,7 @@ var db = DatabaseConfiguration.Build()
 
 **`UsingDefaultMapper<T>(T mapper, Action<T> configure)`**
 
-Accepts a `mapper` of type T. The parameter `configure` will be called with the instance of T passed to it.
+Accepts a `mapper` of type T. The parameter `configure` will be called with the instance of type T passed to it.
 
 ```c#
 var db = DatabaseConfiguration.Build()
