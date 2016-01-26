@@ -30,7 +30,7 @@
 **Version 6:**
  * .NET Core 1.0 (AKA VNext, AKA ASP.NET 5)
 
-** Version 7:**
+**Version 7:**
  * Bulk inserts/updates
  * Support for MARS
 
