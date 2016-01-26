@@ -30,12 +30,16 @@
 **Version 6:**
  * .NET Core 1.0 (AKA VNext, AKA ASP.NET 5)
 
-**Version 6.5:**
+** Version 7:**
+ * Bulk inserts/updates
+ * Support for MARS
+
+**Version 7.5:**
  * More hooks (events)
  * Glimpse
  * Mini profiler
 
-**Version 7:**
+**Version 8:**
  * Add pref testing
  * Identify and fix pref issues
  * Mapping rework (Attribute/Convention)
