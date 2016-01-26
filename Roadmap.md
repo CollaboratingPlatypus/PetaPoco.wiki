@@ -26,6 +26,7 @@
 
 **Version 5.5:**
  * Add Async support
+ * Better exception handling
 
 **Version 6:**
  * .NET Core 1.0 (AKA VNext, AKA ASP.NET 5)
