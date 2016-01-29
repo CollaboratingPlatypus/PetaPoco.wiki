@@ -115,14 +115,17 @@ var db = new Database(connectionString, new CustomSqlServerDatabaseProvider());
 
 Valid provider names are:
 
-|Provider|Accepted provider names|
----------|-----------------------|
-|MySqlDatabaseProvider|MySql, MySql.Data.MySqlClient|
-|PostgreSQLDatabaseProvider|Npgsql, pgsql|
-|SQLiteDatabaseProvider|SQLite, System.Data.SQLite|
-|SqlServerCEDatabaseProviders|SqlServerCe, SqlCeConnection, System.Data.SqlServerCe.4.0|
-|OracleDatabaseProvider|Oracle, Oracle.ManagedDataAccess.Client|
-|SqlServerDatabaseProvider (Default)|SqlServer, System.Data.SqlClient|
+|Provider|Accepted provider names|Other|
+---------|-----------------------|-----|
+|SqlServerDatabaseProvider|SqlServer, System.Data.SqlClient|Is the default|
+|MySqlDatabaseProvider|MySql, MySql.Data.MySqlClient||
+|PostgreSQLDatabaseProvider|Npgsql, pgsql||
+|SQLiteDatabaseProvider|SQLite, System.Data.SQLite||
+|SqlServerCEDatabaseProviders|SqlServerCe, SqlCeConnection, System.Data.SqlServerCe.4.0||
+|OracleDatabaseProvider|Oracle, Oracle.ManagedDataAccess.Client||
+|OLEDB-Access|OLEDB|Connection string must have either Microsoft.ACE.OLEDB.12.0 or Microsoft.Jet.OLEDB.4.0|
+
+
 
 > Sample provider name in use.
 
