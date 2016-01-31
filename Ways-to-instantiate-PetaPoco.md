@@ -123,7 +123,8 @@ Valid provider names are:
 |SQLiteDatabaseProvider|SQLite, System.Data.SQLite||
 |SqlServerCEDatabaseProviders|SqlServerCe, SqlCeConnection, System.Data.SqlServerCe.4.0||
 |OracleDatabaseProvider|Oracle, Oracle.ManagedDataAccess.Client||
-|OLEDB-Access|OLEDB|Connection string must have either Microsoft.ACE.OLEDB.12.0 or Microsoft.Jet.OLEDB.4.0|
+|MsAccessDbDatabaseProvider|OLEDB|Connection string must have either Microsoft.ACE.OLEDB.12.0 or Microsoft.Jet.OLEDB.4.0|
+|FirebirdDbDatabaseProvider|Firebird,FbConnection|**beta**|
 
 
 
