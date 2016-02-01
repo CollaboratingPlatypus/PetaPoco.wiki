@@ -89,7 +89,7 @@ var db = new Database("mysql");
 
 This constructor is the one of the more flexible when compared with the others. The flexibility is due to acceptance of a a provider and optional default mapper. The IProvider is the interface that all built-in DB providers inherit. This means that using this constructor, one can provide their own DB provider, perhaps supporting an unsupported DB type, or their own customised DB type by extending one of the built-in providers. Or simply, to have absolute control. 
 
-> Sample instantiation of firebird DB. (See [#210](/CollaboratingPlatypus/PetaPoco/issues/210), if you're interested developing it)
+> Sample instantiation of firebird DB.
 
 ```C#
 var connectionString = ConfigurationManager.ConnectionStrings["firebird"].ConnectionString;
@@ -111,32 +111,3 @@ var connectionString = ConfigurationManager.ConnectionStrings[0].ConnectionStrin
 var db = new Database(connectionString, new CustomSqlServerDatabaseProvider());
 ```
 
-## Provider names
-
-Valid provider names are:
-
-|Provider|Accepted provider names|Other|
----------|-----------------------|-----|
-|SqlServerDatabaseProvider|SqlServer, System.Data.SqlClient|Is the default|
-|MySqlDatabaseProvider|MySql, MySql.Data.MySqlClient||
-|PostgreSQLDatabaseProvider|Npgsql, pgsql||
-|SQLiteDatabaseProvider|SQLite, System.Data.SQLite||
-|SqlServerCEDatabaseProviders|SqlServerCe, SqlCeConnection, System.Data.SqlServerCe.4.0||
-|OracleDatabaseProvider|Oracle, Oracle.ManagedDataAccess.Client||
-|MsAccessDbDatabaseProvider|OLEDB|Connection string must have either Microsoft.ACE.OLEDB.12.0 or Microsoft.Jet.OLEDB.4.0|
-|FirebirdDbDatabaseProvider|Firebird, FbConnection|**beta**|
-
-
-
-> Sample provider name in use.
-
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<configuration>
-  <connectionStrings>
-    <add name="SomeName" connectionString="SomeConnectionString" providerName="Npgsql"/>
-  </connectionStrings>
-</configuration>
-```
-
-_**Note:** the casing of the provider name does not matter._
