@@ -10,6 +10,8 @@
 
 [Fluent configuration](Fluent-Configuration)
 
+[DB Providers](DB-Providers)
+
 [Mapping Pocos](Mapping-Pocos)
 
 [Transactions](Transactions)
