@@ -56,7 +56,7 @@ _**Note:** Please be aware that PetaPoco does not take ownership of the connecti
 
 #### `public Database(string connectionString, string providerName = null)`
 
-With this constructor one simply provides a connection string and an optional provider name. If no provider name is given, the default SQL Server provider is used. A table of valid provider names can be found [here](#valid-provider-names).
+With this constructor one simply provides a connection string and an optional provider name. If no provider name is given, the default SQL Server provider is used. A table of valid provider names can be found [here](Connection-string-provider-names#provider-names).
 
 ***
 
@@ -64,7 +64,7 @@ With this constructor one simply provides a connection string and an optional pr
 
 Hopefully this one is fairly obvious. If you guessed it maps the given connection string name to a connection string in the app/web config with the same name, then congrats for you. 
 
-_**Note:** Ensure you give the connection string entry a valid provider name. A table of valid provider names can be found [here](#valid-provider-names). If no provider name is set, the default SQL Server provider is used._
+_**Note:** Ensure you give the connection string entry a valid provider name. A table of valid provider names can be found [here](Connection-string-provider-names#provider-names). If no provider name is set, the default SQL Server provider is used._
 
 > Sample MySQL app/web configuration file.
 
@@ -110,4 +110,3 @@ public class CustomSqlServerDatabaseProvider : SqlServerDatabaseProvider
 var connectionString = ConfigurationManager.ConnectionStrings[0].ConnectionString;
 var db = new Database(connectionString, new CustomSqlServerDatabaseProvider());
 ```
-
