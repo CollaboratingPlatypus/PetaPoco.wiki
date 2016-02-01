@@ -10,6 +10,8 @@
 
 [Fluent configuration](Fluent-Configuration)
 
+[Connection strings / Provider names](Connection-string-provider-names)
+
 [DB Providers](DB-Providers)
 
 [Mapping Pocos](Mapping-Pocos)
