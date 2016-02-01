@@ -64,3 +64,50 @@ using (TransactionScope scope = new TransactionScope())
 
     scope.Complete();
 } 
+
+## What is depth tracking?
+
+Some provider support multiple nested transaction, such SQL Server, but others do not. So that PetaPoco just works, out the box it has it's own depth tracking transaction. The code below illustrates how this works. 
+
+```
+var db = new Database();
+
+try
+{
+    db.BeginTransaction();
+
+    // Some transactional DB work
+
+    try
+    {
+        db.BeginTransaction();
+
+        // Some transactional DB work
+
+        try
+        {
+            db.BeginTransaction();
+
+            // Some transactional DB work
+
+            db.CompleteTransaction();
+        }
+        catch (Exception e)
+        {
+            db.AbortTransaction();
+        }
+
+        db.CompleteTransaction();
+    }
+    catch (Exception e)
+    {
+        db.AbortTransaction();
+    }
+
+    db.CompleteTransaction();
+}
+catch (Exception e)
+{
+    db.AbortTransaction();
+}
+```
