@@ -1,4 +1,4 @@
-PetaPoco supports the following providers: SQL Server, SQL Server CE, MS Access, SQLite, MySQL, MariaDB, PostgreSQL, and Oracle.
+PetaPoco supports the following providers: SQL Server, SQL Server CE, MS Access, SQLite, MySQL, MariaDB, PostgreSQL, Firebird DB, and Oracle.
 
 ## SQL Server
 
@@ -66,6 +66,10 @@ Nothing note worthy
 ## PostgreSQL
 
 Nothing note worthy
+
+## Firebird DB
+
+A recent addition to PetaPoco and is currently in **beta**
 
 ## Oracle
 
