@@ -80,7 +80,7 @@ order.PersonId = db.Insert(person);
 db.Insert(order);
 ```
 
-## Examples `object Insert(string tableName, object poco);`
+### Examples `object Insert(string tableName, object poco);`
 
 Example 3) Archived people
 
