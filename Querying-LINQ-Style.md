@@ -1,6 +1,6 @@
 PetaPoco supports a few LINQ inspired query methods. These methods are for commonly used LINQ counterparts that are easily adapted to a traditional database.
 
-## Exists\<T\>
+### Exists\<T\>
 
 _Returns `true` or `false` depending on whether the given primary key or statement matches one or more records._
 
@@ -12,7 +12,7 @@ _Returns `true` or `false` depending on whether the given primary key or stateme
     result = db.Exist<Person>("WHERE FirstName LIKE '%@1%'", "PetaPoco"); // True or False
 ```
 
-## Single\<T\>
+### Single\<T\>
 
 _Throws an exception if none or more than one record is returned._
 
@@ -24,7 +24,7 @@ _Throws an exception if none or more than one record is returned._
     preson = db.Single<Person>("WHERE FirstName LIKE '%@1%'", "PetaPoco"); // The person or an exception if none or more than one record is returned
 ```
 
-## SingleOrDefault\<T\>
+### SingleOrDefault\<T\>
 
 _Returns `default(T)`, most likely null, if none or more than one record is returned._
 
@@ -36,7 +36,7 @@ _Returns `default(T)`, most likely null, if none or more than one record is retu
     preson = db.Single<Person>("WHERE FirstName LIKE '%@1%'", "PetaPoco"); // The person or NULL if none or more than one record is returned
 ```
 
-## First\<T\>
+### First\<T\>
 
 * _Throws an exception if none is returned._
 * _Returns the first record._
@@ -49,7 +49,7 @@ _Returns `default(T)`, most likely null, if none or more than one record is retu
     preson = db.First<Person>("WHERE FirstName LIKE '%@1%'", "PetaPoco"); // The person or an exception if no records are found
 ```
 
-## FirstOrDefault\<T\>
+### FirstOrDefault\<T\>
 
 * _Returns `default(T)`, most likely null, if no record is returned._
 * _Returns the first record._
