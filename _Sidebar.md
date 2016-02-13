@@ -18,7 +18,7 @@
 
 [Transactions](Transactions)
 
-~~[Inserting](Inserting)~~
+[Inserting](Inserting)
 
 ~~[Updating](Updating)~~
 
