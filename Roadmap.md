@@ -24,6 +24,8 @@
 * Configurable convention mapping :white_check_mark:
 * Fluent configuration :white_check_mark:
 * Implement logging infrastructure
+* Composite key support
+* Version support (optimistic concurrency)
 
 **Version 5.5:**
  * Add Async support
