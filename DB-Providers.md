@@ -69,7 +69,7 @@ Nothing note worthy
 
 ## Firebird DB
 
-A recent addition to PetaPoco and is currently in **beta**
+A recent addition to PetaPoco.
 
 ## Oracle
 
