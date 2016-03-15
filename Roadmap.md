@@ -26,6 +26,7 @@
 * Implement logging infrastructure
 * Composite key support
 * Version support (optimistic concurrency)
+* Remove Homemade Cache class
 
 **Version 5.5:**
  * Add Async support
