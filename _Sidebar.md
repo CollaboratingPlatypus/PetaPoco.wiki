@@ -20,7 +20,7 @@
 
 [Inserting](Inserting)
 
-~~[Updating](Updating)~~
+[Updating](Updating)
 
 ~~[Saving](Saving)~~
 
