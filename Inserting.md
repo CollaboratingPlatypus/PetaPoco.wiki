@@ -58,6 +58,7 @@ public class Inserts : BaseDatabase
     public Inserts()
         : base(new MssqlDBTestProvider())
     {
+        PocoData.FlushCaches();
     }
 
     [Fact]
@@ -175,7 +176,7 @@ public class Inserts : BaseDatabase
                         )");
 
         // This POCO is unconventional because, when using the default conventional mapper, PetaPoco won't understand how this poco maps to the database.
-        // To understand the power how the conventional mapper, one could configure to work in this situation. 
+        // To understand the power of unconventional mapping, a developer could configure it to work in this situation. 
         var poco = new UnconventionalPoco { Text = "PetaPoco" };
 
         // Insert the poco
