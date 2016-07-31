@@ -407,3 +407,70 @@ public class OrderLine
     public decimal Total { get; set; }
 }
 ```
+
+## Table definitions
+
+The database table definitions used PetaPoco for MSSQL documentation and integration tests. See the original [here](https://github.com/CollaboratingPlatypus/PetaPoco/blob/development/PetaPoco.Tests.Integration/Scripts/MSSQLBuildDatabase.sql)
+
+```
+CREATE TABLE dbo.[People] (
+	[Id] UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
+	[FullName] NVARCHAR(255),
+	[Age] BIGINT NOT NULL,
+	[Height] INT NOT NULL,
+	[Dob] DATETIME NULL
+)
+
+CREATE TABLE dbo.[Orders] (
+	[Id] INT IDENTITY(1,1) PRIMARY KEY,
+	[PersonId] UNIQUEIDENTIFIER FOREIGN KEY REFERENCES dbo.[People](Id),
+	[PoNumber] NVARCHAR(15) NOT NULL,
+	[OrderStatus] INT NOT NULL,
+	[CreatedOn] DATETIME NOT NULL,
+	[CreatedBy] NVARCHAR(255) NOT NULL
+)
+
+CREATE TABLE dbo.[OrderLines] (
+	[Id] INT IDENTITY(1,1) PRIMARY KEY,
+	[OrderId] INT NOT NULL FOREIGN KEY REFERENCES dbo.[Orders](Id),
+	[Qty] SMALLINT NOT NULL,
+	[Status] TINYINT NOT NULL,
+	[SellPrice] NUMERIC(10, 4) NOT NULL
+)
+
+CREATE TABLE dbo.[SpecificPeople] (
+	[Id] UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
+	[FullName] NVARCHAR(255),
+	[Age] BIGINT NOT NULL,
+	[Height] INT NOT NULL,
+	[Dob] DATETIME NULL
+)
+
+CREATE TABLE dbo.[SpecificOrders] (
+	[Id] INT IDENTITY(1,1) PRIMARY KEY,
+	[PersonId] UNIQUEIDENTIFIER FOREIGN KEY REFERENCES dbo.[SpecificPeople](Id),
+	[PoNumber] NVARCHAR(15) NOT NULL,
+	[OrderStatus] INT NOT NULL,
+	[CreatedOn] DATETIME NOT NULL,
+	[CreatedBy] NVARCHAR(255) NOT NULL
+)
+
+CREATE TABLE dbo.[SpecificOrderLines] (
+	[Id] INT IDENTITY(1,1) PRIMARY KEY,
+	[OrderId] INT NOT NULL FOREIGN KEY REFERENCES dbo.[SpecificOrders](Id),
+	[Qty] SMALLINT NOT NULL,
+	[Status] TINYINT NOT NULL,
+	[SellPrice] NUMERIC(10, 4) NOT NULL
+)
+
+CREATE TABLE dbo.[TransactionLogs] (
+	[Description] NTEXT,
+	[CreatedOn] DATETIME NOT NULL
+)
+
+CREATE TABLE dbo.[Note] (
+	[Id] INT IDENTITY(1,1) PRIMARY KEY,
+	[Text] NTEXT NOT NULL,
+	[CreatedOn] DATETIME NOT NULL
+)
+```
