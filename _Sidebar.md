@@ -30,6 +30,8 @@
 
 [T4 Template Poco Builder](T4-Template-Poco-Builder)
 
+[Old Documentation](Old-Documentation)
+
 # Contributors
 
 [Contributing] (https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/contributing.md)
