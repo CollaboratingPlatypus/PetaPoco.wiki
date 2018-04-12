@@ -8,7 +8,7 @@ public Database(IBuildConfiguration configuration)
 
 // Traditional constructors
 public Database()
-public Database(IDbConnection connection)
+public Database(IDbConnection connection, IMapper defaultMapper = null)
 public Database(string connectionString, string providerName = null)
 public Database(string connectionString, DbProviderFactory factory)
 public Database(string connectionStringName)
@@ -46,7 +46,7 @@ The parameterless constructor is a quick and easy way to create a new instance o
 
 ***
 
-#### `public Database(IDbConnection connection)`
+#### `public Database(IDbConnection connection, IMapper defaultMapper = null)`
 
 The constructor which takes an instance of an [existing connection](https://msdn.microsoft.com/en-us/library/system.data.idbconnection.aspx) is one of PetaPoco's more interesting and less known features. The **why** lies with the use case. It's not hard to imagine a situation where a project uses its own implementation of a DAL or a product like [EF](http://www.asp.net/entity-framework) and has a need to easily access/manipulate data. In such a case, one can simply acquire a IDbConnection and construct an instance of PetaPoco for easy data access and manipulation.
 
@@ -57,6 +57,10 @@ _**Note:** Please be aware that PetaPoco does not take ownership of the connecti
 #### `public Database(string connectionString, string providerName = null)`
 
 With this constructor one simply provides a connection string and an optional provider name. If no provider name is given, the default SQL Server provider is used. A table of valid provider names can be found [here](Connection-string-provider-names#provider-names).
+
+***
+
+#### `public Database(string connectionString, DbProviderFactory factory)`
 
 ***
 
