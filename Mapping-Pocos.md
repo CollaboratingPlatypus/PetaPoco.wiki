@@ -46,7 +46,7 @@ Pseudo code - map table
 Pseduo code - map primary key
 
 ```
-    Does property have a PrimaryKeyAttribute?
+    Does type have a PrimaryKeyAttribute?
         Primary Key = PrimaryKeyAttribute.Value
         Auto Increment = PrimaryKeyAttribute.AutoIncrement
         Sequence Name = PrimaryKeyAttribute.SequenceName
