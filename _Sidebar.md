@@ -2,6 +2,8 @@
 
 [Roadmap](Roadmap)
 
+[Version 6 - Netstandard 2.0](V6NetStandard2-0)
+
 # PetaPoco Docs
 
 [Quick start](Quick-Start)
