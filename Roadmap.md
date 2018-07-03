@@ -33,7 +33,7 @@
  * Better exception handling
 
 **Version 6:**
- * .NET Core 1.0 (AKA VNext, AKA ASP.NET 5)
+ * .NET Standard 2.0 :fire:
 
 **Version 7:**
  * Bulk inserts/updates
