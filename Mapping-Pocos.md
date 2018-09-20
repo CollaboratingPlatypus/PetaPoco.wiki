@@ -131,6 +131,8 @@ Is an attribute which can decorate a Poco property as a result only column. A re
 
 _Note: when no column name is supplier and the Convention mapper is being used, the property name is passed through the `InflectColumnName` hook._
 
+_Note: ResultColumns are not included in auto-generated SQL. To read a ResultColumn from the database, you must explicitly state all columns required in a complete SELECT statement._
+
 **Ignore**
 
 Is an attribute which can decorate a Poco property to ensure PetaPoco does not map column, and therefore ignores the column.
