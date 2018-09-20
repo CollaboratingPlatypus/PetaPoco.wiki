@@ -31,7 +31,7 @@ PetaPoco supports [fluent configuration](Fluent-Configuration) and is the easies
 
 #### `public Database()`
 
-The parameterless constructor is a quick and easy way to create a new instance of PetaPoco. This constructor will use the first [connection string](https://msdn.microsoft.com/en-us/library/ms254494.aspx) it finds in the app/web configuration.
+The parameterless constructor is a quick and easy way to create a new instance of PetaPoco. This constructor will use the first [connection string](https://msdn.microsoft.com/en-us/library/ms254494.aspx) it finds in the app/web configuration. 
 
 > Sample postgre app/web configuration file.
 
@@ -40,6 +40,17 @@ The parameterless constructor is a quick and easy way to create a new instance o
 <configuration>
   <connectionStrings>
     <add name="postgres" connectionString="Host=127.0.0.1;Username=petapoco;Password=petapoco;Database=petapoco;Port=5001;" providerName="Npgsql"/>
+  </connectionStrings>
+</configuration>
+```
+
+**Note:** If you have a machine.config file (as most developers' machines do), that file is read _before_ app.config, so that this constructor may not give the results you expect. If you want your project to always ignore connection strings in machine.config and just use the ones in app.config, then add a `<clear />` element in app.config before your first connection string:
+
+```xml
+<configuration>
+  <connectionStrings>
+    <clear />
+    <add name=etc. />
   </connectionStrings>
 </configuration>
 ```
