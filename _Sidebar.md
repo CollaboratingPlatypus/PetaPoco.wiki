@@ -14,7 +14,9 @@
 
 [Connection strings / Provider names](Connection-string-provider-names)
 
-[DB Providers](DB-Providers)
+[Default DB Providers](DB-Providers)
+
+[Custom DB Providers] (Custom-DB-Providers)
 
 [Mapping Pocos](Mapping-Pocos)
 
