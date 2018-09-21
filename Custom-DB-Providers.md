@@ -1,6 +1,8 @@
-If you need to work with a database type that doesn't have a built-in `DatabaseProvider` in PetaPoco, you can write your own in a separate assembly. 
+If you need to work with a database type that doesn't have a [built-in `DatabaseProvider`](DB-Providers) in PetaPoco, you can write your own in a separate assembly. 
 
 All providers should inherit from [`PetaPoco.Providers.DatabaseProvider`](https://github.com/CollaboratingPlatypus/PetaPoco/blob/development/PetaPoco/Core/DatabaseProvider.cs). That class shows you all the things you can override, and the existing providers in the [Providers](https://github.com/CollaboratingPlatypus/PetaPoco/tree/development/PetaPoco/Providers) directory give you examples of how a provider needs to be customized for a given database type.
+
+(You can also inherit from one of the built-in providers if you just need a more specialized version.)
 
 ## Sample
 
