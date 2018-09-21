@@ -89,5 +89,5 @@ public class FooDatabaseProvider : DatabaseProvider
 }
 
 // And then somewhere in your application startup code do
-// FooDatabaseProvider.Register()
+FooDatabaseProvider.Register()
 ```
