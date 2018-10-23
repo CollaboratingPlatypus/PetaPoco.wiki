@@ -33,6 +33,7 @@
 [Querying LINQ Style](Querying-LINQ-Style)
 
 [T4 Template Poco Builder](T4-Template-Poco-Builder)
+
 [Building SQL Queries](https://github.com/CollaboratingPlatypus/PetaPoco/wiki/Building-SQL-Queries)
 
 [Old Documentation](Old-Documentation)
