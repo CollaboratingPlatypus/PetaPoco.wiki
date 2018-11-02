@@ -9,10 +9,10 @@ To do a "dynamic" query just use the existing query methods but pass `dynamic` a
 ```csharp
 foreach (var a in db.Fetch<dynamic>("SELECT * FROM articles"))
 {
-    Console.WriteLine("{0} - {1}", a.article_id, a.title);
+    Console.WriteLine($"{a.article_id} - {a.title}");
 }
 ```
-Note there's no support for automatic `SELECT clauses` - since PetaPoco doesn't know the table name.
+Note there's no support for automatic `SELECT` clauses - since PetaPoco doesn't know the table name.
 
 You can also do updates, inserts and deletes but you need to specify the table name and primary key of the table to update:
 
@@ -25,9 +25,10 @@ a.title = "My New Article";
 db.Insert("articles", "article_id", a);
 
 // New record ID returned with a new property matching the primary key name
-Console.WriteLine("New record @0 inserted", a.article_id")
+Console.WriteLine($"New record {a.article_id} inserted");
 ```
 Here's an update:
+
 ```csharp
 // Update
 var a = db.Single("SELECT * FROM articles WHERE article_id=@0", id);
