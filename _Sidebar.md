@@ -26,6 +26,8 @@
 
 [Updating](Updating)
 
+[Stored Procedures](Stored-procedures)
+
 ~~[Saving](Saving)~~
 
 ~~[Querying](Querying)~~
