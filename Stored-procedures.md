@@ -25,7 +25,8 @@ using (var db = new Database())
     
     // OR
     
-    var records = db.FetchProc<MyClass>("GetFooByCategory", new SqlParameter("Category", "Bar"));
+    var param = new SqlParameter("Category", "Bar");
+    var records = db.FetchProc<MyClass>("GetFooByCategory", param);
 }
 ```
 
