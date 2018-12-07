@@ -91,15 +91,15 @@ Pseudo code - map column
 
     Does property have ColumnAttribute or ResultColumnAttribute
         Does attribute have Name value?
-            Property name = Attribute.Name
+            Column name = Attribute.Name
         Else
-             Property name = call.InflectColumnName(PropertyInfo.Name)
+            Column name = call.InflectColumnName(PropertyInfo.Name)
         Continue
 
         Is attrbute a ResultColumnAttribute?
              Result column = true
     Else
-        Property name = call.InflectColumnName(PropertyInfo.Name)
+        Column name = call.InflectColumnName(PropertyInfo.Name)
 ```
 
 Pseduo code - Inflect column name
