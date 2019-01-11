@@ -7,11 +7,12 @@ The API, as it stands, comprises:
 public Database(IBuildConfiguration configuration)
 
 // Traditional constructors
-public Database()
-public Database(string connectionStringName)
+public Database(IMapper defaultMapper = null)
+public Database(string connectionStringName, IMapper defaultMapper = null)
 public Database(IDbConnection connection, IMapper defaultMapper = null)
-public Database(string connectionString, string providerName)
-public Database(string connectionString, DbProviderFactory factory)
+public Database(string connectionString, string providerName, IMapper defaultMapper = null)
+public Database<TDatabaseProvide>(string connectionString, IMapper defaultMapper = null)
+public Database(string connectionString, DbProviderFactory factory, IMapper defaultMapper = null)
 public Database(string connectionString, IProvider provider, IMapper defaultMapper = null)
 ```
 
@@ -29,7 +30,7 @@ PetaPoco supports [fluent configuration](Fluent-Configuration) and is the easies
 
 ## Traditional constructors
 
-#### `public Database()`
+#### `public Database(IMapper defaultMapper = null)`
 
 The parameterless constructor is a quick and easy way to create a new instance of PetaPoco. This constructor will use the first [connection string](https://msdn.microsoft.com/en-us/library/ms254494.aspx) it finds in the app/web configuration. 
 
@@ -57,7 +58,7 @@ The parameterless constructor is a quick and easy way to create a new instance o
 
 ***
 
-#### `public Database(string connectionStringName)`
+#### `public Database(string connectionStringName, IMapper defaultMapper = null)`
 
 Hopefully this one is fairly obvious. If you guessed it maps the given connection string name to a connection string in the app/web config with the same name, then congrats for you. 
 
@@ -90,13 +91,19 @@ _**Note:** Please be aware that PetaPoco does not take ownership of the connecti
  
 ***
 
-#### `public Database(string connectionString, string providerName)`
+#### `public Database(string connectionString, string providerName, IMapper defaultMapper = null)`
 
 With this constructor one simply provides a connection string and a provider name. A table of valid provider names can be found [here](Connection-string-provider-names#provider-names).
 
 ***
 
-#### `public Database(string connectionString, DbProviderFactory factory)`
+#### `public Database<TDatabaseProvider>(string connectionString, IMapper defaultMapper = null)`
+
+The same as the previous constructor, except that you can write `new Database<SqlServerDatabaseProvider>("myConnString")`, which helps you with Intellisense, instead of `new Database("myConfigString", "SqlServerDatabaseProvider")` 
+
+***
+
+#### `public Database(string connectionString, DbProviderFactory factory, IMapper defaultMapper = null)`
 
 ***
 
