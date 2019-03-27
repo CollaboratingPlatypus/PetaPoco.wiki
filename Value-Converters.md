@@ -25,7 +25,7 @@ public class StatusEnumConverterAttribute: ValueConverterAttribute
     public override object ConvertFromDb(object value)
     {
     	// Error checking is left as an exercise for the reader
-    	return (Status)((string)value)[0];
+    	return (Status)Convert.ToChar(value);
     }
     
     public override object ConvertToDb(object value)
