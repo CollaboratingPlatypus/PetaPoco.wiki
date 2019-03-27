@@ -1,6 +1,6 @@
 While [mappers](Mapping-Pocos) allow you to control type conversions on a global, per-database, or per-type basis, value converters let you apply a custom conversion to specific properties of a class.
 
-For example, consider the example of a POCO with an enum property which needs to be stored in the database as a `char`. With the following basic code, PetaPoco will default to converting the enum to and from its underlying `int` value, which will cause errors.
+For example, consider the example of a POCO with an `enum` property which needs to be stored in the database as a `char`. With the following basic code, PetaPoco will default to converting the `enum` to and from its underlying `int` value, which will cause errors.
 
 ```csharp
 public enum Status
