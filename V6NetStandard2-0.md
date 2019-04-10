@@ -4,7 +4,7 @@ Moving forward, PetaPoco v6 is now a single package and can be used with Full Fr
 
 Any gotchas? Yes. When using the NetStandard 2.0 API you won't have access to anything which references the System.Configuration out of the box. It is not a big deal, as .net core has a very flexible configuration approach. If you look at how we [do the connection strings for the integration tests](https://github.com/CollaboratingPlatypus/PetaPoco/blob/development/PetaPoco.Tests.Integration/AppSetting.cs), you'll see rolling your own configuration system is easy. If XML and the connection strings section is your thing, you can also include the [system.configuration](https://www.nuget.org/packages/System.Configuration.ConfigurationManager/) package to continue using the traditional .net configuration style in your .net standard solution. However, PetaPoco won't contain built-in support, such as, passing the connection string name, like it did before, so you'll still have to plumb a little to make it work. 
 
-With version 6, we've stopped supporting the single file version and the T4 template. 
+With v6, we've stopped supporting the single file version and the T4 template. 
 
 The single file version of PetaPoco was around before nuget itself, or at least before nuget was popular. The common use case was for people to copy/paste the contents of the file from the repo into their own source code. v4 was developed, in a single file, and only split into the components, as you know them today, in v5. The nuget package for deploying the single file version has had it troubles over the years, and due to this, we've decided to not pursue the single file version anymore in v6. 
 
