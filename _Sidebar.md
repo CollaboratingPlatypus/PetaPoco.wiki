@@ -26,6 +26,8 @@
 
 [Updating](Updating)
 
+[Deleting](Deleting)
+
 [Stored Procedures](Stored-procedures)
 
 ~~[Saving](Saving)~~
