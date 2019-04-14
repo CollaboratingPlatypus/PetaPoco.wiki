@@ -1,6 +1,6 @@
-Integration tests are testing PetaPoco as a whole (plus other minor situations). Our primary purpose for having integration tests is so that we can ensure the consumer that PetaPoco works as a whole against the supported DB of their choosing. Additionally, it helps us know that with each release we haven't introduced bugs within the test coverage. Ultimately, this leads to a more stable product and means happier developers!
+Integration tests are testing PetaPoco end-to-db (plus other minor situations). Our primary purpose for having integration tests is so that we can ensure the consumer that PetaPoco works against the supported DB of their choosing. Additionally, it helps us know that with each release we haven't introduced bugs within the test coverage. Ultimately, this leads to a more stable product and means happier developers!
 
-Sometimes choosing between integration testing and unit tests isn't so easy see, so these are the PetaPoco guidelines for deciding.
+Sometimes choosing between integration testing and unit tests isn't so easily seen, so these are the PetaPoco guidelines for deciding.
 
 Integration testing if:
 
@@ -9,7 +9,7 @@ Integration testing if:
 3. Or, the bug you're reporting is for a specific DB instance
 4. Or, you can't easily mock/stub and running the test in a live environment is easier
 
-Regarding point 4. Yes we know that mocks/stubs/abstractions/xyz could achieve the same. However, as PetaPoco is about simplicity and we prefer to keep it simple, clean and easily understood.
+Regarding point 4. Yes, we know that mocks/stubs/abstractions/xyz could achieve the same. However, as PetaPoco is about simplicity and we prefer to keep it simple, clean and easily understood.
 
 ## Adding tests
 
@@ -35,6 +35,6 @@ The test name must be in the format of `{this method/operation}_{this/theses con
 
 * Can I use another test framework, like Nunit? No!
 * Can I implement tests in my own way? No!
-* I only use SQLCe, can I skips the other DBs? No!
+* I only use SQLCe, can I skip the other DBs? No!
 * Should I keep it consistent? Yes!
 * Do I have to write unit/integration tests? Yes!
