@@ -23,7 +23,7 @@
  * .NET Standard 2.0 :white_check_mark:
 
 **Version 6.1:**
- * Add Async support
+ * Add Async support :white_check_mark:
 
 **Version 6.5:**
 * Further code clean up 
@@ -34,10 +34,10 @@
 * Remove Homemade Cache class
 * Better exception handling
 * Integration tests for all major APIs 
-  * Save :fire:
-  * Query
-  * Fetch
-  * Page
+  * Save :white_check_mark:
+  * Query :white_check_mark:
+  * Fetch :white_check_mark:
+  * Page :white_check_mark:
 
 
 **Version 7:**
