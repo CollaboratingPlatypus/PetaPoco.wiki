@@ -1,4 +1,4 @@
-Depending how you construct PetaPoco you may need a valid provider name. A provider name simply allows PetaPoco to choose the correct DB provider to use. A provider names most common use is with web/app configuration file connection strings. 
+Depending on how you construct PetaPoco you may need a valid provider name. A provider name simply allows PetaPoco to choose the correct DB provider to use. A provider name most common use is with web/app configuration file connection strings. 
 
 Traditionally, the provider name section in a web/app connection strings section of the configuration file would contain the invariant name of the provider's DB factory `invariant="FirebirdSql.Data.FirebirdClient"`. However, as PetaPoco DB provider factories are known at runtime it's not needed. That said, all the provider invariant factory names will work, but there's also shorthand versions, below, which PetaPoco will accept. 
 
