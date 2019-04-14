@@ -57,15 +57,15 @@ Because of SQLite's simplified datatypes model, you will probably need to help P
 
 ## SQL Server CE
 
-Nothing note worthy
+Nothing noteworthy
 
 ## MySQL and MariaDB
 
-Nothing note worthy
+Nothing noteworthy
 
 ## PostgreSQL
 
-Nothing note worthy
+Nothing noteworthy
 
 ## Firebird DB
 
