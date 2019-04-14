@@ -1,4 +1,4 @@
-PetaPoco supports very flexible methods for updating data. The easiest way to demonstration how to update data is probably through a couple of working examples. However, first we should cover the API as these working examples will be of course making use of it.
+PetaPoco supports very flexible methods for updating data. The easiest way to demonstrate how to update data is probably through a couple of working examples. However, first, we should cover the API as these working examples will be of course making use of it.
 
 ## The API:
 
@@ -205,7 +205,7 @@ public class Updates : BaseDatabase
         var note4 = new Note { Text = "PetaPoco's note", CreatedOn = new DateTime(1948, 1, 11, 4, 2, 4, DateTimeKind.Utc) };
         var note5 = new Note { Text = "PetaPoco's note", CreatedOn = new DateTime(1948, 1, 11, 4, 2, 4, DateTimeKind.Utc) };
 
-        // Each of the API usuages here are effectively the same, as PetaPoco is providing the correct unknown values. 
+        // Each of the API usages here is effectively the same, as PetaPoco is providing the correct unknown values. 
         // This is because the poco has been mapped by convention and therefore PetaPoco understands how to do this.
         DB.Insert(note1);
         DB.Insert(note2);
