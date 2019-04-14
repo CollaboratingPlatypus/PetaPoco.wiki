@@ -1,3 +1,5 @@
+Version 5 only.
+
 Writing all those POCO objects can soon get tedious and error prone, so PetaPoco includes a T4 template that can automatically write classes for all the tables in your your SQL Server, SQL Server CE, MySQL, PostgreSQL or Oracle database for you. 
 
 Using the T4 template is pretty simple. The Git repository includes three files (The NuGet package adds these to your project automatically in the folder \Models\Generated).
