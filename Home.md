@@ -1,8 +1,8 @@
 ## Welcome to the official PetaPoco wiki!
 
-:exclamation: We are in process of rewriting the documentation. If something is missing please review the [old documentation](Old-Documentation).
+:exclamation: We are in the process of rewriting the documentation. If something is missing please review the [old documentation](Old-Documentation).
 
-PetaPoco is a tiny, fast, easy to use micro-ORM for .NET and Mono. It is adored by many due the simple nature and ease of use for which PetaPoco represents. PetaPoco is the go-to micro-ORM and an essential utility in any decent developer’s toolkit.
+PetaPoco is a tiny, fast, easy to use micro-ORM for .NET (4, 4.5+, net standard 2.0+) and Mono. It is adored by many due the simple nature and ease of use for which PetaPoco represents. PetaPoco is the go-to micro-ORM and an essential utility in any decent developer’s toolkit.
 
 Take five minutes to try PetaPoco, you’re going to love it.
 
@@ -14,7 +14,11 @@ So, what's with the name? When [Brad Robinson](http://www.toptensoftware.com/) c
 
 ## Flavours
 
-PetaPoco is available in three main flavours:
+As of version 6, PetaPoco only comes in one flavour. 
+
+* **NuGet Peta Core** Compiled - <https://www.nuget.org/packages/PetaPoco.Core.Compiled/> - A compiled version which your project references.
+
+PetaPoco is available in three main flavours: (Version 5)
 
 * **NuGet Peta** - <https://www.nuget.org/packages/PetaPoco/> - A single file include with [T4 text templates](https://msdn.microsoft.com/en-us/library/bb126445.aspx) to automatically build your POCOs for you.
 * **NuGet Peta Core** - <https://www.nuget.org/packages/PetaPoco.Core/> - A single file include.
