@@ -1,4 +1,4 @@
-There are various way to construct a new instance of PetaPoco, each solving a particular use case.
+There is a few various ways to construct a new instance of PetaPoco, each solving a particular use case.
 
 The API, as it stands, comprises:
 
@@ -20,7 +20,7 @@ public Database(string connectionString, IProvider provider, IMapper defaultMapp
 
 Version 5.1.84 or greater does not require a [DbProviderFactory](https://msdn.microsoft.com/en-us/library/dd0w4a2z.aspx) registration for any particular SQL client. However, there is potential for a minor gotcha here, as the provider name still needs to be set as PetaPoco uses this to choose correct DB provider. A list of valid provider names is given below. 
 
-_**Note:** Users of the T4 templates will still require a DbProviderFactory registration, a valid .net provider name and the additional GAC registration of their selected SQL client. For more detailed instructions for the T4 template usage, please read the top of the [T4 include file](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/T4%20Templates/PetaPoco.Core.ttinclude)._
+_**Note:** Users of the T4 templates will still require a DbProviderFactory registration, a valid .net provider name and the additional GAC registration of their selected SQL client. For more detailed instructions for the T4 template usage, please read the top of the [T4 include file](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/T4Templates/PetaPoco.Core.ttinclude)._
 
 ## Fluent configuration constructor
 
@@ -60,7 +60,7 @@ The parameterless constructor is a quick and easy way to create a new instance o
 
 #### `public Database(string connectionStringName, IMapper defaultMapper = null)`
 
-Hopefully this one is fairly obvious. If you guessed it maps the given connection string name to a connection string in the app/web config with the same name, then congrats for you. 
+Hopefully, this one is fairly obvious. If you guessed it maps the given connection string name to a connection string in the app/web config with the same name, then congrats for you. 
 
 _**Note:** Ensure you give the connection string entry a valid provider name. A table of valid provider names can be found [here](Connection-string-provider-names#provider-names). If no provider name is set, the default SQL Server provider is used._
 
@@ -87,7 +87,7 @@ var db = new Database("mysql");
 
 The constructor which takes an instance of an [existing connection](https://msdn.microsoft.com/en-us/library/system.data.idbconnection.aspx) is one of PetaPoco's more interesting and less known features. The **why** lies with the use case. It's not hard to imagine a situation where a project uses its own implementation of a DAL or a product like [EF](http://www.asp.net/entity-framework) and has a need to easily access/manipulate data. In such a case, one can simply acquire a IDbConnection and construct an instance of PetaPoco for easy data access and manipulation.
 
-_**Note:** Please be aware that PetaPoco does not take ownership of the connection management when using this constructor, that responsibility to left to the caller._
+_**Note:** Please be aware that PetaPoco does not take ownership of the connection management when using this constructor, that responsibility is left to the caller._
  
 ***
 
@@ -109,7 +109,7 @@ The same as the previous constructor, except that you can write `new Database<Sq
 
 #### `public Database(string connectionString, IProvider provider, IMapper defaultMapper = null)`
 
-This constructor is the one of the more flexible when compared with the others. The flexibility is due to acceptance of a a provider and optional default mapper. The IProvider is the interface that all built-in DB providers inherit. This means that using this constructor, one can provide their own DB provider, perhaps supporting an unsupported DB type, or their own customised DB type by extending one of the built-in providers. Or simply, to have absolute control. 
+This constructor is one of the more flexible when compared with others. The flexibility is due to the acceptance of a provider and optional default mapper. The IProvider is the interface that all built-in DB providers inherit. This means that using this constructor, one can provide their own DB provider, perhaps supporting an unsupported DB type, or their own customised DB type by extending one of the built-in providers. Or simply, to have absolute control. 
 
 > Sample instantiation of firebird DB.
 
