@@ -1,4 +1,4 @@
-PetaPoco supports very flexible methods for inserting data. The easiest way to demonstration how to insert data is probably through a couple of working examples. However, first we should cover the API as these working examples will be of course making use of it.
+PetaPoco supports very flexible methods for inserting data. The easiest way to demonstrate how to insert data is probably through a couple of working examples. However, first, we should cover the API as these working examples will be of course making use of it.
 
 ## The API:
 
@@ -70,7 +70,7 @@ public class Inserts : BaseDatabase
         // Tell PetaPoco to insert it
         var id = DB.Insert(person);
 
-        // Obviously the ID returned will be the same at the one we set
+        // Obviously the ID returned will be the same as the one we set
         id.ShouldBe(person.Id);
 
         // Get a clone/copy from the DB
@@ -118,7 +118,7 @@ public class Inserts : BaseDatabase
         // Note: the id will only be returned if PetaPoco can tell which is the primary key via mapping or convention.
         var id = DB.Insert("SpecificPeople", person);
 
-        // Obviously the ID returned will be the same at the one we set
+        // Obviously the ID returned will be the same as the one we set
         id.ShouldBe(person.Id);
 
         // Get a clone/copy from "People" table (Default table as per mappings)
