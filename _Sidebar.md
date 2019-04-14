@@ -44,7 +44,7 @@
 
 # Contributors
 
-[Contributing] (https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/contributing.md)
+[Contributing](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/contributing.md)
 
 [Unit Test Guidelines](Unit-Testing-Guidelines)
 
