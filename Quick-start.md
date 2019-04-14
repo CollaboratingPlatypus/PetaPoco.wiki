@@ -11,7 +11,7 @@ public class Article
 }
 ```
 
-> For more information about mapping entities, see [mapping entities](/PetaPoco/wiki/Mapping-Entities)
+> For more information about mapping entities, see [mapping entities](/CollaboratingPlatypus/PetaPoco/wiki/Mapping-Pocos)
 
 
 ## Create an instance of PetaPoco
@@ -31,7 +31,7 @@ var db = DatabaseConfiguration.Build()
          .Create();
 ```
 
-> For more information about instantiating PetaPoco, see [ways to instantiate PetaPoco](/PetaPoco/wiki/Ways-to-instantiate-PetaPoco)
+> For more information about instantiating PetaPoco, see [ways to instantiate PetaPoco](/CollaboratingPlatypus/PetaPoco/wiki/Ways-to-instantiate-PetaPoco)
 
 ## Save an entity
 
@@ -42,7 +42,7 @@ db.Save("Articles", "Id", article);
 // With more advanced mapping, you could have called db.Save(article);
 ```
 
-> For more information about inserting, updating or saving entities, see [inserting](/PetaPoco/wiki/inserting), [updating](/PetaPoco/wiki/updating), [deleting](/PetaPoco/wiki/deleting) and [saving](/PetaPoco/wiki/saving).
+> For more information about inserting, updating or saving entities, see [inserting](/CollaboratingPlatypus/PetaPoco/wiki/Inserting), [updating](/CollaboratingPlatypus/PetaPoco/wiki/Updating), [deleting](/CollaboratingPlatypus/PetaPoco/wiki/Deleting) and [saving](/CollaboratingPlatypus/PetaPoco/wiki/Saving).
 
 ## Query for all articles
 
@@ -52,7 +52,7 @@ foreach (var a in db.Query<article>("SELECT * FROM Articles"))
     Console.WriteLine($"{a.Id} - {a.Title}");
 }
 ```
-> For more information about querying, see [querying](/PetaPoco/wiki/querying)
+> For more information about querying, see [querying](/CollaboratingPlatypus/PetaPoco/wiki/Querying)
 
 ## Delete the article
 ```c#
