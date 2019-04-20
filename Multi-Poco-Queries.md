@@ -1,4 +1,4 @@
-*This is from the original PetaPoco documentation, crawled by the [Wayback Machine](https://web.archive.org/web/20150905052206/http://www.toptensoftware.com/Articles/111/PetaPoco-Experimental-Multi-Poco-Queries) on 9/5/2015.* 
+*This is from the original PetaPoco documentation, crawled by the [Wayback Machine](https://web.archive.org/web/20150905052206/http://www.toptensoftware.com/Articles/111/PetaPoco-Experimental-Multi-Poco-Queries) on 9/5/2015. See also the page on [Mapping One-to-Many and Many-to-One Relationships](Mapping-One-to-Many-and-Many-to-One-Relationships).* 
 
 Firstly, credit needs go to Sam Saffron's Dapper project for the idea behind this. PetaPoco's multi-poco query support is very similar to what Dapper calls multi-mapping however PetaPoco's implementation is considerably different, the way the split point between columns works is different and it can also automatically guess and assign the object relationships between POCOs.
 
