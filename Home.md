@@ -16,7 +16,7 @@ So, what's with the name? When [Brad Robinson](http://www.toptensoftware.com/) c
 
 As of version 6, PetaPoco only comes in one flavour. 
 
-* **NuGet Peta Core** Compiled - <https://www.nuget.org/packages/PetaPoco.Core.Compiled/> - A compiled version which your project references.
+* **NuGet Peta Core** Compiled - <https://www.nuget.org/packages/PetaPoco.Compiled/> - A compiled version which your project references.
 
 PetaPoco is available in three main flavours: (Version 5)
 
