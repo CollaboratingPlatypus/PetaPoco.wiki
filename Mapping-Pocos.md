@@ -125,13 +125,13 @@ Is an attribute which, when applied to a Poco class, states all columns must be 
 
 Is an attribute which can decorate a Poco property to mark the property as a column. It may also optionally supply the DB column name. 
 
+_Note: when no column name is supplied and the Convention mapper is being used, the property name is passed through the `InflectColumnName` hook._
+
 **ResultColumn**
 
 Is an attribute which can decorate a Poco property as a result only column. A result only column is a column that is only populated in queries and is not used for updates or inserts operations.
 
-_Note: when no column name is supplied and the Convention mapper is being used, the property name is passed through the `InflectColumnName` hook._
-
-_Note: ResultColumns are not included in auto-generated SQL. To read a ResultColumn from the database, you must explicitly state all columns required in a complete SELECT statement._
+_Note: By default, ResultColumns are not included in auto-generated SQL. To read a ResultColumn from the database, you must either specify `IncludeInAutoSelect.Yes` when applying the attribute, or build the `SELECT` statement yourself and specify the columns you want._
 
 **Ignore**
 
