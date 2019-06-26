@@ -12,7 +12,7 @@ Here's a simple example of a multi-poco query:
 
 ```csharp
 var sql = PetaPoco.Sql.Builder
-                .Append("SELECT articles.*, authors.*")
+                .Append("SELECT articles.*, users.*")
                 .Append("FROM articles")
                 .Append("LEFT JOIN users ON articles.user_id = users.user_id");
 
