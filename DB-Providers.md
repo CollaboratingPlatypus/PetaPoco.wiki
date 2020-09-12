@@ -4,6 +4,10 @@ PetaPoco supports by default the following providers: SQL Server, SQL Server CE,
 
 This is the default provider.
 
+## Sql Server (MS Data)
+
+The new SQL Client form MS. See their [Github](https://github.com/dotnet/SqlClient) page for more info.
+
 ## MS Access
 
 This MS access provider will work with both the Jet and Ace OLEDB providers. The only item which isn't supported is the query paging API calls. The reason for this is because the lack of paging syntax support by MS Access means a generic method to take a query and page it is very problematic.
