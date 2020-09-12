@@ -22,6 +22,7 @@ Sample connection strings:
     <add name="sqlite"   providerName="System.Data.SQLite" connectionString="Data Source=PetaPoco.sqlite;Version=3;" />
     <add name="mssqlce"  providerName="System.Data.SqlServerCe.4.0" connectionString="Data Source=petapoco.sdf"  />
     <add name="mssql"    providerName="System.Data.SqlClient" connectionString="Data Source=.\SQLEXPRESS;AttachDbFileName=|DataDirectory|Databases\MSSQL\petapoco.mdf;Integrated Security=True;User Instance=True"  />
+    <add name="mssqlmsdata" providerName="Microsoft.Data.SqlClient" connectionString="Data Source=.\SQLEXPRESS;AttachDbFileName=|DataDirectory|Databases\MSSQL\petapoco.mdf;Integrated Security=True;User Instance=True"  />
     <add name="firebird" providerName="FirebirdSql.Data.FirebirdClient" connectionString="User=SYSDBA;Password=masterkey;Database=/databases/petapoco.fdb;DataSource=localhost;Port=5004;ServerType=0;Charset=NONE;"  />
     <add name="msaccess" providerName="OleDb" connectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=|DataDirectory|Databases\MSAccess\petapoco.accdb" />
   </connectionStrings>
@@ -35,6 +36,7 @@ Valid provider names are:
 |Provider|Accepted provider names|Other|
 ---------|-----------------------|-----|
 |SqlServerDatabaseProvider|SqlServer, System.Data.SqlClient|Is the default|
+|SqlSererMsDataDatabaseProvider|Microsoft.Data.SqlClient||
 |MySqlDatabaseProvider|MySql, MySql.Data.MySqlClient||
 |MariaDbDatabaseProvider|MariaDb|May use MySql provider|
 |PostgreSQLDatabaseProvider|Npgsql, pgsql||
