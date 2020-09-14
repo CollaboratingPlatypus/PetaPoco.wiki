@@ -16,15 +16,26 @@ Sample connection strings:
 <configuration>
   <connectionStrings>
     <clear />
-    <add name="postgres" providerName="Npgsql" connectionString="Host=127.0.0.1;Username=petapoco;Password=petapoco;Database=petapoco;Port=5001" />
-    <add name="mysql"    providerName="MySql.Data.MySqlClient" connectionString="Server=127.0.0.1;Uid=petapoco;Pwd=petapoco;Database=petapoco;Port=5002" />
-    <add name="mariadb"  providerName="MySql.Data.MySqlClient" connectionString="Server=127.0.0.1;Uid=petapoco;Pwd=petapoco;Database=petapoco;Port=5003"  />
-    <add name="sqlite"   providerName="System.Data.SQLite" connectionString="Data Source=PetaPoco.sqlite;Version=3;" />
-    <add name="mssqlce"  providerName="System.Data.SqlServerCe.4.0" connectionString="Data Source=petapoco.sdf"  />
-    <add name="mssql"    providerName="System.Data.SqlClient" connectionString="Data Source=.\SQLEXPRESS;AttachDbFileName=|DataDirectory|Databases\MSSQL\petapoco.mdf;Integrated Security=True;User Instance=True"  />
-    <add name="mssqlmsdata" providerName="Microsoft.Data.SqlClient" connectionString="Data Source=.\SQLEXPRESS;AttachDbFileName=|DataDirectory|Databases\MSSQL\petapoco.mdf;Integrated Security=True;User Instance=True"  />
-    <add name="firebird" providerName="FirebirdSql.Data.FirebirdClient" connectionString="User=SYSDBA;Password=masterkey;Database=/databases/petapoco.fdb;DataSource=localhost;Port=5004;ServerType=0;Charset=NONE;"  />
-    <add name="msaccess" providerName="OleDb" connectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=|DataDirectory|Databases\MSAccess\petapoco.accdb" />
+    <add name="postgres"          
+         providerName="Npgsql" connectionString="Host=127.0.0.1;Username=petapoco;Password=petapoco;Database=petapoco;Port=5001" />
+    <add name="mysql"
+         providerName="MySql.Data.MySqlClient" connectionString="Server=127.0.0.1;Uid=petapoco;Pwd=petapoco;Database=petapoco;Port=5002" />
+    <add name="mysqlconnector"
+         providerName="MySqlConnector" connectionString="Server=127.0.0.1;Uid=petapoco;Pwd=petapoco;Database=petapoco;Port=5002" />
+    <add name="mariadb"
+         providerName="MySql.Data.MySqlClient" connectionString="Server=127.0.0.1;Uid=petapoco;Pwd=petapoco;Database=petapoco;Port=5003"  />
+    <add name="sqlite"
+         providerName="System.Data.SQLite" connectionString="Data Source=PetaPoco.sqlite;Version=3;" />
+    <add name="mssqlce"
+         providerName="System.Data.SqlServerCe.4.0" connectionString="Data Source=petapoco.sdf"  />
+    <add name="mssql"
+         providerName="System.Data.SqlClient" connectionString="Data Source=.\SQLEXPRESS;AttachDbFileName=|DataDirectory|Databases\MSSQL\petapoco.mdf;Integrated Security=True;User Instance=True"  />
+    <add name="mssqlmsdata"
+         providerName="Microsoft.Data.SqlClient" connectionString="Data Source=.\SQLEXPRESS;AttachDbFileName=|DataDirectory|Databases\MSSQL\petapoco.mdf;Integrated Security=True;User Instance=True"  />
+    <add name="firebird"
+         providerName="FirebirdSql.Data.FirebirdClient" connectionString="User=SYSDBA;Password=masterkey;Database=/databases/petapoco.fdb;DataSource=localhost;Port=5004;ServerType=0;Charset=NONE;"  />
+    <add name="msaccess"
+         providerName="OleDb" connectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=|DataDirectory|Databases\MSAccess\petapoco.accdb" />
   </connectionStrings>
 </configuration>
 ```
@@ -38,6 +49,7 @@ Valid provider names are:
 |SqlServerDatabaseProvider|SqlServer, System.Data.SqlClient|Is the default|
 |SqlSererMsDataDatabaseProvider|Microsoft.Data.SqlClient||
 |MySqlDatabaseProvider|MySql, MySql.Data.MySqlClient||
+|MySqlConnector|MySqlConnector||
 |MariaDbDatabaseProvider|MariaDb|May use MySql provider|
 |PostgreSQLDatabaseProvider|Npgsql, pgsql||
 |SQLiteDatabaseProvider|SQLite, System.Data.SQLite||
