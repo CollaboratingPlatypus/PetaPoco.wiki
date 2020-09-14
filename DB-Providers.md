@@ -65,7 +65,7 @@ Nothing noteworthy
 
 ## MySQL and MariaDB
 
-Nothing noteworthy
+Supports the new MySqlConnector, in addition to the MySql.Data. See their [Github](https://github.com/mysql-net/MySqlConnector) page for more info.
 
 ## PostgreSQL
 
