@@ -1,4 +1,4 @@
-There is a few various ways to construct a new instance of PetaPoco, each solving a particular use case.
+There are a few various ways to construct a new instance of PetaPoco, each solving a particular use case.
 
 The API, as it stands, comprises:
 
@@ -7,14 +7,21 @@ The API, as it stands, comprises:
 public Database(IBuildConfiguration configuration)
 
 // Traditional constructors
-public Database(IMapper defaultMapper = null)
-public Database(string connectionStringName, IMapper defaultMapper = null)
 public Database(IDbConnection connection, IMapper defaultMapper = null)
 public Database(string connectionString, string providerName, IMapper defaultMapper = null)
 public Database<TDatabaseProvide>(string connectionString, IMapper defaultMapper = null)
 public Database(string connectionString, DbProviderFactory factory, IMapper defaultMapper = null)
 public Database(string connectionString, IProvider provider, IMapper defaultMapper = null)
 ```
+
+If you're using Full Framework (4.x) where the `ConfigurationManager` class is available, these additional constructors are available:
+
+```c#
+// Traditional constructors for framework 4.x
+public Database(IMapper defaultMapper = null)
+public Database(string connectionStringName, IMapper defaultMapper = null)
+```
+
 
 ## General information
 
@@ -29,6 +36,58 @@ _**Note:** Users of the T4 templates will still require a DbProviderFactory regi
 PetaPoco supports [fluent configuration](Fluent-Configuration) and is the easiest way to configure and create PetaPoco instances. Please read the [documentation](Fluent-Configuration) for more information.
 
 ## Traditional constructors
+
+#### `public Database(IDbConnection connection, IMapper defaultMapper = null)`
+
+The constructor which takes an instance of an [existing connection](https://msdn.microsoft.com/en-us/library/system.data.idbconnection.aspx) is one of PetaPoco's more interesting and less known features. The **why** lies with the use case. It's not hard to imagine a situation where a project uses its own implementation of a DAL or a product like [EF](http://www.asp.net/entity-framework) and has a need to easily access/manipulate data. In such a case, one can simply acquire a IDbConnection and construct an instance of PetaPoco for easy data access and manipulation.
+
+_**Note:** Please be aware that PetaPoco does not take ownership of the connection management when using this constructor, that responsibility is left to the caller._
+ 
+***
+
+#### `public Database(string connectionString, string providerName, IMapper defaultMapper = null)`
+
+With this constructor one simply provides a connection string and a provider name. A table of valid provider names can be found [here](Connection-string-provider-names#provider-names).
+
+***
+
+#### `public Database<TDatabaseProvider>(string connectionString, IMapper defaultMapper = null)`
+
+The same as the previous constructor, except that you can write `new Database<SqlServerDatabaseProvider>("myConnString")`, which helps you with Intellisense, instead of `new Database("myConfigString", "SqlServerDatabaseProvider")` 
+
+***
+
+#### `public Database(string connectionString, DbProviderFactory factory, IMapper defaultMapper = null)`
+
+***
+
+#### `public Database(string connectionString, IProvider provider, IMapper defaultMapper = null)`
+
+This constructor is one of the more flexible when compared with others. The flexibility is due to the acceptance of a provider and optional default mapper. The IProvider is the interface that all built-in DB providers inherit. This means that using this constructor, one can provide their own DB provider, perhaps supporting an unsupported DB type, or their own customised DB type by extending one of the built-in providers. Or simply, to have absolute control. 
+
+> Sample instantiation of firebird DB.
+
+```C#
+var connectionString = ConfigurationManager.ConnectionStrings["firebird"].ConnectionString;
+var db = new Database(connectionString, new FirebirdDBPovider());
+```
+
+> Sample custom SQL Server DB Provider
+
+```C#
+public class CustomSqlServerDatabaseProvider : SqlServerDatabaseProvider
+{
+    public override string GetExistsSql()
+    {
+        return base.GetExistsSql() + "/*PetaWasEre2015/*";
+    }
+}
+
+var connectionString = ConfigurationManager.ConnectionStrings[0].ConnectionString;
+var db = new Database(connectionString, new CustomSqlServerDatabaseProvider());
+```
+
+## Additional traditional constructors for framework 4.x
 
 #### `public Database(IMapper defaultMapper = null)`
 
@@ -79,56 +138,4 @@ _**Note:** Ensure you give the connection string entry a valid provider name. A 
 
 ```C#
 var db = new Database("mysql");
-```
-
-***
-
-#### `public Database(IDbConnection connection, IMapper defaultMapper = null)`
-
-The constructor which takes an instance of an [existing connection](https://msdn.microsoft.com/en-us/library/system.data.idbconnection.aspx) is one of PetaPoco's more interesting and less known features. The **why** lies with the use case. It's not hard to imagine a situation where a project uses its own implementation of a DAL or a product like [EF](http://www.asp.net/entity-framework) and has a need to easily access/manipulate data. In such a case, one can simply acquire a IDbConnection and construct an instance of PetaPoco for easy data access and manipulation.
-
-_**Note:** Please be aware that PetaPoco does not take ownership of the connection management when using this constructor, that responsibility is left to the caller._
- 
-***
-
-#### `public Database(string connectionString, string providerName, IMapper defaultMapper = null)`
-
-With this constructor one simply provides a connection string and a provider name. A table of valid provider names can be found [here](Connection-string-provider-names#provider-names).
-
-***
-
-#### `public Database<TDatabaseProvider>(string connectionString, IMapper defaultMapper = null)`
-
-The same as the previous constructor, except that you can write `new Database<SqlServerDatabaseProvider>("myConnString")`, which helps you with Intellisense, instead of `new Database("myConfigString", "SqlServerDatabaseProvider")` 
-
-***
-
-#### `public Database(string connectionString, DbProviderFactory factory, IMapper defaultMapper = null)`
-
-***
-
-#### `public Database(string connectionString, IProvider provider, IMapper defaultMapper = null)`
-
-This constructor is one of the more flexible when compared with others. The flexibility is due to the acceptance of a provider and optional default mapper. The IProvider is the interface that all built-in DB providers inherit. This means that using this constructor, one can provide their own DB provider, perhaps supporting an unsupported DB type, or their own customised DB type by extending one of the built-in providers. Or simply, to have absolute control. 
-
-> Sample instantiation of firebird DB.
-
-```C#
-var connectionString = ConfigurationManager.ConnectionStrings["firebird"].ConnectionString;
-var db = new Database(connectionString, new FirebirdDBPovider());
-```
-
-> Sample custom SQL Server DB Provider
-
-```C#
-public class CustomSqlServerDatabaseProvider : SqlServerDatabaseProvider
-{
-    public override string GetExistsSql()
-    {
-        return base.GetExistsSql() + "/*PetaWasEre2015/*";
-    }
-}
-
-var connectionString = ConfigurationManager.ConnectionStrings[0].ConnectionString;
-var db = new Database(connectionString, new CustomSqlServerDatabaseProvider());
 ```
