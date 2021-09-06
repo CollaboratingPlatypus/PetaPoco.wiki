@@ -32,7 +32,7 @@
 
 [Saving](Saving)
 
-~~[Querying](Querying)~~
+[Querying](Querying)
 
 [Querying LINQ Style](Querying-LINQ-Style)
 
