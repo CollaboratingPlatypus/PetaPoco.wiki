@@ -98,10 +98,26 @@ if (end_date.HasValue)
 var a = db.Query<article>(sql)
 ```
 
-Named parameters can be passed via an anonymous type:
+Named parameters can be passed via a concrete or anonymous type with properties that match the parameter names:
 
 ```c#
-db.Query(sql, new { Foo = 5, Bar = "apple" });
+class ParmValues
+{
+    public int Foo { get; set; }
+    public string Bar { get; set; }
+}
+
+var parms = new ParmValues()
+{
+    Foo = 5,
+    Bar = "apple"
+}
+
+db.Query<SomeClass>(sql, parms);
+
+// OR 
+
+db.Query<SomeClass>(sql, new { Foo = 5, Bar = "apple" });
 ```
 
 ## Paged Fetches
@@ -144,7 +160,7 @@ var dict = new Dictionary<string, object>()
     ["Foo"] = 5,
     ["Bar"] = "apple"
 }
-db.Query(sql, dict);
+db.Query<SomeClass>(sql, dict);
 ```
 
 (see https://github.com/CollaboratingPlatypus/PetaPoco/pull/623)
