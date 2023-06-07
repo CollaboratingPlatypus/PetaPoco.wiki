@@ -1,4 +1,4 @@
-*This is the original documentation from http://www.toptensoftware.com/petapoco/, crawled by the [Wayback Machine](https://web.archive.org) on 8/3/2017. Although some things have changed in the current version,  and features have been added, it's still a good overview of the library. There are also some things (like query parameters and the SQL builder) which are explained below but which are not yet covered in the new documentation.*
+*This is the original documentation from https://web.archive.org/web/20170923232224/http://www.toptensoftware.com/petapoco/, crawled by the [Wayback Machine](https://web.archive.org) on 9/23/2017. Although some things have changed in the current version, and features have been added, it's still a good overview of the library. There are also some things (like query parameters and the SQL builder) which are explained below but which are not yet covered in the new documentation.*
 
 ## PetaPoco
 
@@ -7,7 +7,7 @@ A tiny ORM-ish thing for your POCOs
 PetaPoco is a tiny, fast, single-file micro-ORM for .NET and Mono.
 
 - Like Massive it's a single file that you easily add to any project
-- Unlike Massive it works with strongly typed [POCO](http://en.wikipedia.org/wiki/Plain_Old_CLR_Object)'s
+- Unlike Massive it works with strongly typed [POCO](https://en.wikipedia.org/wiki/Plain_Old_CLR_Object)'s
 - Like Massive, it now also supports dynamic Expandos too - read more
 - Like ActiveRecord, it supports a close relationship between object and database table
 - Like SubSonic, it supports generation of poco classes with T4 templates
@@ -15,7 +15,7 @@ PetaPoco is a tiny, fast, single-file micro-ORM for .NET and Mono.
 
 ## Background
 
-PetaPoco was original inspired by Rob Conery's Massive project but for use with non-dynamic [POCO](http://en.wikipedia.org/wiki/Plain_Old_CLR_Object) objects. It came about because I was finding many of my projects that used SubSonic/Linq were slow or becoming mixed bags of Linq and Sub-sonic CodingHorror queries.
+PetaPoco was original inspired by Rob Conery's Massive project but for use with non-dynamic [POCO](https://en.wikipedia.org/wiki/Plain_Old_CLR_Object) objects. It came about because I was finding many of my projects that used SubSonic/Linq were slow or becoming mixed bags of Linq and Sub-sonic CodingHorror queries.
 
 I needed a data acess layer that was tiny, fast, easy to use and could run on .NET 3.5 and/or Mono 2.6 (ie: no support for dynamic expandos). Rob's claim of Massive being only 400 lines of code intruiged me and I wondered if something similar could be done without dynamics.
 
@@ -275,7 +275,7 @@ Well I could use them but there are so few that PetaPoco supports that I didn't 
 
 ### Hey! Wait a minute... they're not POCO objects!
 
-You're right, the attributes really do break the strict concept of [POCO](http://en.wikipedia.org/wiki/Plain_Old_CLR_Object), but if you can live with that they really do make working with PetaPoco easy.
+You're right, the attributes really do break the strict concept of [POCO](https://en.wikipedia.org/wiki/Plain_Old_CLR_Object), but if you can live with that they really do make working with PetaPoco easy.
 
 ### T4 Template
 

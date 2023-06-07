@@ -1,4 +1,4 @@
-_This is adapted the from the original documentation from http://www.toptensoftware.com/petapoco/, crawled by the [Wayback Machine](https://web.archive.org/) on 8/3/2017._
+_This is adapted the from the original documentation from [toptensoftware.com/petapoco](https://web.archive.org/web/20170803182000/http://www.toptensoftware.com/petapoco/), crawled by the [Wayback Machine](https://web.archive.org/) on 8/3/2017._
 
 PetaPoco's main focus is obviously to work with POCO objects. Sometimes though you just want to run query and not have to worry about declaring an object for results. C#'s dynamic support is perfect for this.
 

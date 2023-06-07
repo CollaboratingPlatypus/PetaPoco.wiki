@@ -8,9 +8,11 @@ Take five minutes to try PetaPoco, you’re going to love it.
 
 [Quick start](Quick-Start)
 
-## The name
+## The Name
 
-So, what's with the name? When [Brad Robinson](http://www.toptensoftware.com/) created PetaPoco back 2011, he decided to name PetaPoco after the [peta- units of measurement](https://en.wikipedia.org/wiki/Peta-). For the why, I think it's best to quote his blog "_Well if [Massive](https://github.com/FransBouma/Massive) is massive, this is "Peta" massive (it's now over 1,500 lines after all) and since it works with "POCO"s ... "PetaPoco" seemed like a fun name!!_". 
+So, what's with the name? When [Brad Robinson](https://www.toptensoftware.com/) created PetaPoco back 2011, he decided to name PetaPoco after ["peta-"](https://en.wikipedia.org/wiki/Peta-), a metric prefix that precedes a unit of measurement. For the why, I think it's best to quote his blog:
+
+> "Well if [Massive](https://github.com/FransBouma/Massive) is massive, this is "Peta" massive (it's now over 1,500 lines after all) and since it works with "POCO"s ... "PetaPoco" seemed like a fun name!!".
 
 ## Flavours
 

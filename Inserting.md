@@ -49,7 +49,7 @@ object Insert(string tableName, string primaryKeyName, bool autoIncrement, objec
 
 ## Examples
 
-This is included in our integration tests, file the original [here](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco.Tests.Integration/Documentation/Inserts.cs)
+The examples below are taken from our [integration tests](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco.Tests.Integration/Documentation/Inserts.cs).
 
 ``` c#
 [Collection("MssqlTests")]
@@ -410,7 +410,7 @@ public class OrderLine
 
 ## Table definitions
 
-The database table definitions used PetaPoco for MSSQL documentation and integration tests. See the original [here](https://github.com/CollaboratingPlatypus/PetaPoco/blob/development/PetaPoco.Tests.Integration/Scripts/MSSQLBuildDatabase.sql)
+The database table definitions used by PetaPoco for the MSSQL documentation and [integration tests](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco.Tests.Integration/Scripts/MSSQLBuildDatabase.sql) are shown below.
 
 ```
 CREATE TABLE dbo.[People] (

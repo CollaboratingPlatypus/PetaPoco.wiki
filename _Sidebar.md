@@ -6,13 +6,13 @@
 
 # PetaPoco Docs
 
-[Quick start](Quick-Start)
+[Quick Start](Quick-Start)
 
-[Ways to instantiate PetaPoco](Ways-to-instantiate-PetaPoco)
+[Ways to Instantiate PetaPoco](Ways-to-instantiate-PetaPoco)
 
-[Fluent configuration](Fluent-Configuration)
+[Fluent Configuration](Fluent-Configuration)
 
-[Connection strings / Provider names](Connection-string-provider-names)
+[Connection Strings / Provider Names](Connection-string-provider-names)
 
 [Default DB Providers](DB-Providers)
 
@@ -38,22 +38,24 @@
 
 [Multi-Poco Queries](Multi-Poco-Queries)
 
-[T4 Template Poco Builder](T4-Template-Poco-Builder)
+[T4 Template Poco Builder (V5)](T4-Template-Poco-Builder)
 
-[Building SQL Queries](https://github.com/CollaboratingPlatypus/PetaPoco/wiki/Building-SQL-Queries)
+[Building SQL Queries](Building-SQL-Queries)
 
 [Old Documentation](Old-Documentation)
 
 # Contributors
 
-[Contributing](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/contributing.md)
+[Contributing](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/CONTRIBUTING.md)
+
+[Building and Development](Building-and-Development)
+
+[Writing Tests](Writing-Tests)
 
 [Unit Test Guidelines](Unit-Testing-Guidelines)
 
 [Integration Test Guidelines](Integration-Testing-Guidelines)
 
-[Building and Development](Building-and-Development)
+[Gotchas](Gotchas)
 
-[Got-chas](Got-chas)
-
-[Joining the team](Joining-The-Team)
+[Join the Team](Joining-The-Team)

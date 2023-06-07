@@ -25,7 +25,7 @@ public Database(string connectionStringName, IMapper defaultMapper = null)
 
 ## General information
 
-Version 5.1.84 or greater does not require a [DbProviderFactory](https://msdn.microsoft.com/en-us/library/dd0w4a2z.aspx) registration for any particular SQL client. However, there is potential for a minor gotcha here, as the provider name still needs to be set as PetaPoco uses this to choose correct DB provider. A list of valid provider names is given below. 
+Version 5.1.84 or greater does not require a [DbProviderFactory](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/obtaining-a-dbproviderfactory) registration for any particular SQL client. However, there is potential for a minor gotcha here, as the provider name still needs to be set as PetaPoco uses this to choose correct DB provider. A list of valid provider names is given below.
 
 _**Note:** Users of the T4 templates will still require a DbProviderFactory registration, a valid .net provider name and the additional GAC registration of their selected SQL client. For more detailed instructions for the T4 template usage, please read the top of the [T4 include file](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/T4Templates/PetaPoco.Core.ttinclude)._
 
@@ -39,7 +39,7 @@ PetaPoco supports [fluent configuration](Fluent-Configuration) and is the easies
 
 #### `public Database(IDbConnection connection, IMapper defaultMapper = null)`
 
-The constructor which takes an instance of an [existing connection](https://msdn.microsoft.com/en-us/library/system.data.idbconnection.aspx) is one of PetaPoco's more interesting and less known features. The **why** lies with the use case. It's not hard to imagine a situation where a project uses its own implementation of a DAL or a product like [EF](http://www.asp.net/entity-framework) and has a need to easily access/manipulate data. In such a case, one can simply acquire a IDbConnection and construct an instance of PetaPoco for easy data access and manipulation.
+The constructor which takes an instance of an [existing connection](https://learn.microsoft.com/en-us/dotnet/api/system.data.idbconnection) is one of PetaPoco's more interesting and less known features. The **why** lies with the use case. It's not hard to imagine a situation where a project uses its own implementation of a DAL or a product like [EF](https://learn.microsoft.com/en-us/aspnet/entity-framework) and has a need to easily access/manipulate data. In such a case, one can simply acquire a IDbConnection and construct an instance of PetaPoco for easy data access and manipulation.
 
 _**Note:** Please be aware that PetaPoco does not take ownership of the connection management when using this constructor, that responsibility is left to the caller._
  
@@ -91,7 +91,7 @@ var db = new Database(connectionString, new CustomSqlServerDatabaseProvider());
 
 #### `public Database(IMapper defaultMapper = null)`
 
-The parameterless constructor is a quick and easy way to create a new instance of PetaPoco. This constructor will use the first [connection string](https://msdn.microsoft.com/en-us/library/ms254494.aspx) it finds in the app/web configuration. 
+The parameterless constructor is a quick and easy way to create a new instance of PetaPoco. This constructor will use the first [connection string](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/connection-strings-and-configuration-files) it finds in the app/web configuration.
 
 > Sample postgre app/web configuration file.
 

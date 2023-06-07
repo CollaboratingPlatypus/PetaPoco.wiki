@@ -22,23 +22,23 @@ foreach (var a in db.Query<article>("SELECT * FROM Articles"))
 
 ## LINQ Style Queries
 
-PetaPoco supports some [LINQ inspired](https://github.com/CollaboratingPlatypus/PetaPoco/wiki/Querying-LINQ-Style) query methods: `Exists`, `Single`, `SingleOrDefault`, `First` and `FirstOrDefault` (along with their Async counterparts). These methods follow this form:
+PetaPoco supports some [LINQ inspired](Querying-LINQ-Style) query methods: `Exists`, `Single`, `SingleOrDefault`, `First` and `FirstOrDefault` (along with their Async counterparts). These methods follow this form:
 
 ```c#
 var person = db.FirstOrDefault<Person>("SELECT * From Person WHERE Id = @0", 12); // Returns a Person or NULL
 ```
 
-See [Querying LINQ Style](https://github.com/CollaboratingPlatypus/PetaPoco/wiki/Querying-LINQ-Style) for detailed usage.
+See [Querying LINQ Style](Querying-LINQ-Style) for detailed usage.
 
 ## Building SQL
 
-Petapoco can derive the table name, or you can decorate your POCO with [mapping attributes](https://github.com/CollaboratingPlatypus/PetaPoco/wiki/Mapping-Pocos). As such, a simple SELECT can start at the WHERE clause:
+PetaPoco can derive the table name, or you can decorate your POCO with [mapping attributes](Mapping-Pocos). As such, a simple SELECT can start at the WHERE clause:
 
 ```c#
 var person = db.FirstOrDefault<Person>("WHERE Id = @0", 12); // Returns a Person or NULL
 ```
 
-A simple [SQL Builder](https://github.com/CollaboratingPlatypus/PetaPoco/wiki/Building-SQL-Queries) is available:
+A simple [SQL Builder](Building-SQL-Queries) is available:
 
 ```c#
 var a = db.Query<article>(PetaPoco.Sql.Builder
@@ -57,10 +57,9 @@ var sql = PetaPoco.Sql.Builder()
             .OrderBy("date_created DESC");
 ```
 
+These examples are based on querying a single table. You can return the results of a join of multiple tables into a type modelled on the specific query being performed. There is also some support for more structured [Multi Poco Queries](Multi-Poco-Queries).
 
-These examples are based on querying a single table. You can return the results of a join of multiple tables into a type modelled on the specific query being performed. There is also some support for more structured [Multi Poco Queries](https://github.com/CollaboratingPlatypus/PetaPoco/wiki/Multi-Poco-Queries).
-
-See also: [SQL Builder](https://github.com/CollaboratingPlatypus/PetaPoco/wiki/Building-SQL-Queries), [Mapping POCOs](https://github.com/CollaboratingPlatypus/PetaPoco/wiki/Mapping-Pocos), [Multi Poco Queries](https://github.com/CollaboratingPlatypus/PetaPoco/wiki/Multi-Poco-Queries)
+See also: [SQL Builder](Building-SQL-Queries), [Mapping POCOs](Mapping-Pocos), [Multi Poco Queries](Multi-Poco-Queries)
 
 ## Parameters
 
@@ -72,7 +71,7 @@ var a = db.Query<article>("SELECT * FROM articles WHERE article_id>=@0 and artic
 
 Any `@` characters in the SQL should be escaped as `@@`. 
 
-If you use the [SQL Builder](https://github.com/CollaboratingPlatypus/PetaPoco/wiki/Building-SQL-Queries) the parameter numbers are reset to zero for each appended segment:
+If you use the [SQL Builder](Building-SQL-Queries) the parameter numbers are reset to zero for each appended segment:
 
 ```c#
 var a = db.Query<article>(PetaPoco.Sql.Builder
@@ -163,4 +162,4 @@ var dict = new Dictionary<string, object>()
 db.Query<SomeClass>(sql, dict);
 ```
 
-(see https://github.com/CollaboratingPlatypus/PetaPoco/pull/623)
+See [PR #623: Allow dictionaries to be passed with parameters](https://github.com/CollaboratingPlatypus/PetaPoco/pull/623).

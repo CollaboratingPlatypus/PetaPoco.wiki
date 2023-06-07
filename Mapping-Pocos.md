@@ -200,7 +200,7 @@ For this method, the implementer must return a ColumnInfo object populated using
 
 For these methods, the implementer may apply any conversions to/from DB types/Poco types. For instance, in Sqlite all numbers are stored as longs. In addition, there's no real support for DateTime, so it can be easier to store the value as a number using the `DateTime.Ticks`. Given that all numbers are stored as longs, a conversion step to and from is required and both the `GetFromDbConverter` and `GetToDbConverter` participate in fulfilling this. If you need to control conversion on a per-field basis, see [ValueConverters](Value-Converters)
 
-Checkout [SqliteDBTestProvider](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco.Tests.Integration/Databases/Sqlite/SqliteDBTestProvider.cs) as an example. Another good example is the [ConventionMapper ](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/Core/ConventionMapper.cs)
+Checkout [SqliteDBTestProvider](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco.Tests.Integration/Databases/Sqlite/SqliteDBTestProvider.cs) as an example. Another good example is the [ConventionMapper](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/Core/ConventionMapper.cs)
 
 ## Example Pocos/Mappings
 
