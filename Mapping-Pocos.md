@@ -1,75 +1,71 @@
-Mapping Pocos (AKA Models/Entities), in our opinion, is super simple. However, as there's a lot of flexibility built-in, it might seem a little confusing, to begin with. Please don't confuse complexity with flexibility, and because different methods of mapping suit different situations it's unlikely you'll use everything. Pick what works for you and the project. Most of the time, simple turn-key convention mapping will work for you!
+Mapping Pocos (aka Models/Entities), in our opinion, is super simple. However, as there's a lot of flexibility built-in, it might seem a little confusing to begin with. Please don't confuse complexity with flexibility. Because different methods of mapping suit different situations it's unlikely you'll use everything. Pick what works for you and the project. In many cases, simple turn-key convention mapping will work.
 
-_Note: The Standard mapper has been replaced with newer Convention mapper (Regression tests in-place). The primary reason for the replacement is so that more scenarios can be supported without needing inheritance/"roll your own" to alter functionality. The Standard mapper will continue to be shipped and supported. However, we suggest a look at the newer convention mapper as it may simplify existing code._
+> **Note:** The Standard mapper has been replaced with the newer Convention mapper, with regression tests in-place. The Convention mapper offers more flexibility in customizing the mapper's functionality, without having to "roll your own" using inheritance. While the Standard mapper will continue to be shipped and supported, we suggest that you try out the newer Convention mapper, as it may simplify your existing implementation.
 
 A few common questions:
 
-* Do I have to use attributes? No
-* Can I register mappers per type/assembly? Yes
-* Can I remove a registration per type/assembly? Yes
-* Can I have different default mappers for PetaPoco instance? Yes (However, mappers registered through `Mappers` are global)
-* Can I use my own attributes? Yes (this possible with a custom mapper or altered convention mapper)
+* Do I have to use attributes? **No**
+* Can I use my own attributes? **Yes** (possible with either a custom mapper or an altered convention mapper)
+* Can I register mappers per type/assembly? **Yes**
+* Can I have different default mappers for each PetaPoco instance? **Yes** (however, note that mappers registered using the static `Mapper` methods are global)
+* Can I remove/unregister a mapper by type/assembly? **Yes**
 
-## Convention mapper
+## Convention Mapper
 
-The convention mapper carries over the conventions used by the standard mapper, but the key difference is that the convention is now configurable. Having an easily configurable convention mapper fits nicely with [fluent configuration](Fluent-Configuration). For example, the convention mapper makes altering the convention for PostgreSQL very simple. 
+The convention mapper carries over the conventions used by the standard mapper, but is also configurable. Having an easily configurable convention mapper fits nicely with [fluent configuration](Fluent-Configuration). For example, the convention mapper makes altering the convention for PostgreSQL very simple, or customizing the naming convention for the table and column names, as shown below:
 
-```c#
-    .UsingDefaultMapper<ConventionMapper>(m =>
-    {
-        // OrderLine becomes order_lines
-        m.InflectTableName = (inflector, tn) => inflector.Pluralise(inflector.Underscore(tn));
-
-        // OrderLineId becomes order_line_id
-        m.InflectColumnName = (inflector, cn) => inflector.Underscore(cn);
-    })
+```cs
+.UsingDefaultMapper<ConventionMapper>(m =>
+{
+    // OrderLine => order_lines
+    m.InflectTableName = (inflector, tbl) => inflector.Pluralise(inflector.Underscore(tbl));
+    // OrderLineId => order_line_id
+    m.InflectColumnName = (inflector, col) => inflector.Underscore(col);
+})
 ```
 
-### Convention mapper default convention
+### Default Convention
 
-#### Map table convention
+#### Table Mapping Convention
 
-When mapping the [table info](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/Core/TableInfo.cs), the convention mapper will first try and find a `TableNameAttribute` for the DB table name, or when not found the table name will be the `Type.Name`, with the `Type.Name` value being passed through the `InflectTableName` hook (by convention does nothing). Next, the mapper will then look for a `PrimaryKeyAttribute` to get the primary key column name, auto increment flag and optional sequence name (Oracle). When no `PrimaryKeyAttribute` can be found, it will try and find the first Poco property fitting the naming format (casing does not matter) `Id`, `Type.Name + "Id" or `Type.Name + "_Id". Should a property fitting this naming convention be found, the `PropertyInfo.Name` is passed through the `InflectColumnName` (by convention does nothing) hook and used as the DB table column name. The property is then passed through the `IsPrimaryKeyAutoIncrement` for a decision of whether the column is an auto-incrementing column or not, which by convention will be true if the `PropertyInfo.PropertyType` is any type of these types long, ulong, int, uint, short or ushort. Lastly, the property is passed through the `GetSequenceName` hook, which by convention does nothing.
+PetaPoco uses the following process when [mapping tables](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco/Core/TableInfo.cs):
 
-Pseudo code - map table
+1. The convention mapper first checks if the class is decorated with `TableNameAttribute` to obtain the table name. If not found, the `Type.Name` for the class and is passed through the `InflectTableName` hook (which by convention does nothing), and used as the database table name.
+2. The mapper then checks if the class is decorated with `PrimaryKeyAttribute`. If found, the attribute's properties are used to determine the primary key column name, auto-increment flag, and (if Oracle) an optional sequence name. If found, table mapping ends here.
+3. If not found, it attempts to find the first property in that class that fits the naming format `"Id"`, `"{Type.Name}Id"`, or `"{Type.Name}_Id"`, case-insensitive. If no property is found, the table is treated as one without a primary key, and table mapping ends here.
+3. If a property fitting this naming convention is found, the `PropertyInfo.Name` for that property is passed through the `InflectColumnName` hook (which by convention does nothing), and used as the primary key column name.
+4. The property is then passed through `IsPrimaryKeyAutoIncrement` to determine whether the column is auto-incrementing. By convention, it will be true if the `PropertyInfo.PropertyType` is of type `long`, `ulong`, `int`, `uint`, `short`, or `ushort`.
+5. Finally, the property is passed through the `GetSequenceName` hook (which by convention does nothing).
 
-```
-    Does type have a TableNameAttribute?
-        Table name = TableNameAttribute.Value
-    Else
-        Table name = call.InflectTableName(Type.Name)
-    Continue
+Pseudocode for MapTable:
 
-    call.MapPrimaryKey
-```
+```rust
+Does class type have a TableNameAttribute?
+    Yes: table name = TableNameAttribute.Value
+    No:  table name = call.InflectTableName(Type.Name)
+Continue
 
-Pseudo code - map primary key
-
-```
-    Does type have a PrimaryKeyAttribute?
-        Primary Key = PrimaryKeyAttribute.Value
-        Auto Increment = PrimaryKeyAttribute.AutoIncrement
-        Sequence Name = PrimaryKeyAttribute.SequenceName
-    Else does any property match "Id", Type.Name + "Id" or Type.Name + "_Id"
-        Primary Key = call.InflectTableName(PropertyInfo.Name)             
-        Auto Increment = call.IsPrimaryKeyAutoIncrement(PropertyInfo.PropertyType)
-        Sequence Name = call.GetSequenceName(Type, PropertyInfo)
-    Else
-        No primary key
-```
-
-Pseudo code - is primary key autoincrement
-
-```
-    Is property type any of these Long, ULong, Int, UInt, Short or UShort
-        Yes - is auto increment
-    Else
-        No - no is not auto increment
+Does class type have a PrimaryKeyAttribute?
+    Yes:
+        primary key = PrimaryKeyAttribute.Value
+        auto increment = PrimaryKeyAttribute.AutoIncrement
+        sequence name = PrimaryKeyAttribute.SequenceName
+    No:
+        Does any property match "Id", "{Type.Name}Id" or "{Type.Name}_Id"?
+            Yes:
+                primary key = call.InflectColumnName(PropertyInfo.Name)
+                auto increment = call.IsPrimaryKeyAutoIncrement(PropertyInfo.PropertyType)
+                sequence name = call.GetSequenceName(Type, PropertyInfo)
+            No:
+                no primary key
 ```
 
-Pseduo code - Get sequence name/Inflect table name/Inflect column name
-```
-    Does nothing
+Pseudocode for IsPrimaryKeyAutoIncrement:
+
+```rust
+Is property type `long`, `ulong`, `int`, `uint`, `short`, or `ushort`?
+    Yes: primary key is auto-increment
+    No:  primary key is not auto-increment
 ```
 
 #### Map column convention
