@@ -1,10 +1,10 @@
-PetaPoco supports all forms of ADO.NET transactions and includes its own depth tracking (nesting) transaction support. 
+PetaPoco supports all forms of ADO.NET transactions and includes its own depth tracking (nesting) transaction support.
 
 ## Isolation Levels
 
 ### Fluent configuration
 
-``` c#
+```cs
 var db = config.Build()
          .UsingConnectionString("cs")
          .UsingProvider<SqlServerDatabaseProvider>()
@@ -20,7 +20,7 @@ var db = config.Build()
 
 ### PetaPoco depth tracking transactions
 
-``` c#
+```cs
 var db = new Database();
 
 try
@@ -39,7 +39,7 @@ catch (Exception e)
 
 ### PetaPoco depth tracking transactions with using syntax
 
-``` c#
+```cs
 var db = new Database();
 
 using (var transaction = db.GetTransaction())
@@ -52,7 +52,7 @@ using (var transaction = db.GetTransaction())
 
 ### Ambient transactions
 
-``` c#
+```cs
 var config = DatabaseConfiguration.Build()
                .UsingCommandTimeout(180);
 
@@ -63,14 +63,14 @@ using (TransactionScope scope = new TransactionScope())
     // Some transactional DB work
 
     scope.Complete();
-} 
+}
 ```
 
 ## What is depth tracking?
 
-Some provider support multiple nested transaction, such SQL Server, but others do not. So that PetaPoco just works, out the box it has it's own depth tracking transaction. The code below illustrates how this works. 
+Some provider support multiple nested transaction, such SQL Server, but others do not. So that PetaPoco just works, out the box it has it's own depth tracking transaction. The code below illustrates how this works.
 
-``` c#
+```cs
 var db = new Database();
 
 try

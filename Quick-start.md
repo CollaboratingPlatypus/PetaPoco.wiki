@@ -1,6 +1,6 @@
 ## Define your entities
 
-```c#
+```cs
 public class Article
 {
     public long Id { get; set; }
@@ -13,10 +13,9 @@ public class Article
 
 > For more information about mapping entities, see [mapping entities](Mapping-Pocos)
 
-
 ## Create an instance of PetaPoco
 
-```c#
+```cs
 var db = new PetaPoco.Database("connectionStringName");
 
 // Or the fluent configuration (PostgreSQL as an example)
@@ -35,7 +34,7 @@ var db = DatabaseConfiguration.Build()
 
 ## Save an entity
 
-```c#
+```cs
 var article = new Article { Title = "Our first entry", DateCreated = DateTime.UtcNow(), Content = "Some content..." };
 
 db.Save("Articles", "Id", article);
@@ -46,7 +45,7 @@ db.Save("Articles", "Id", article);
 
 ## Query for all articles
 
-```c#
+```cs
 foreach (var a in db.Query<article>("SELECT * FROM Articles"))
 {
     Console.WriteLine($"{a.Id} - {a.Title}");
@@ -56,13 +55,9 @@ foreach (var a in db.Query<article>("SELECT * FROM Articles"))
 > For more information about querying, see [querying](Querying)
 
 ## Delete the article
-```c#
 
+```cs
 db.Delete("Articles", "Id", article.Id);
 // Or db.Delete("Articles", "Id", article);
 // With more advanced mapping, you could have called db.Delete(article);
 ```
-
-
-
-

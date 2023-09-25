@@ -10,7 +10,7 @@ The idea behind multi-poco queries is to make an SQL `JOIN` query and have the c
 
 Here's a simple example of a multi-poco query:
 
-```csharp
+```cs
 var sql = PetaPoco.Sql.Builder
                 .Append("SELECT articles.*, users.*")
                 .Append("FROM articles")
@@ -38,13 +38,13 @@ The columns returned must be in the same order as the generic type parameters us
 
 If a column name has already been mapped onto the current POCO type it's assumed to be a split point. Imagine this set of columns:
 
-```
+```cs
 article_id, title, content, user_id, user_id, name
 ```
 
 and these POCOs:
 
-```csharp
+```cs
 class article
 {
     long article_id { get; set; }
@@ -62,7 +62,7 @@ class user
 
 and a query like this:
 
-```csharp
+```cs
 db.Query<article, user, article>( ... )
 ```
 
@@ -76,13 +76,13 @@ PetaPoco can also guess the property relationships and automatically assign the 
 
 So instead of this:
 
-```csharp
+```cs
 var result = db.Query<article, user, article>( (a,u)=>{a.user=u; return a }, sql);
 ```
 
 You can just write this:
 
-```csharp
+```cs
 var result = db.Query<article, user>(sql);
 ```
 

@@ -4,12 +4,13 @@ We believe the easiest way to explain this feature is through examples. The API 
 
 Example - Basic: Shortest path to an instance
 
-```c#
+```cs
 var db = DatabaseConfiguration.Build().Create();
 ```
 
 Example - Basic: Configure a few options
-```c#
+
+```cs
 var db = DatabaseConfiguration
     .Build()
     .UsingCommandTimeout(180)
@@ -19,7 +20,8 @@ var db = DatabaseConfiguration
 ```
 
 Example - Complex: PostgreSQL conventional table and column naming format
-```c#
+
+```cs
 var db = DatabaseConfiguration.Build()
          .UsingConnectionName("MyConnection")
          .UsingDefaultMapper<ConventionMapper>(m =>
@@ -34,8 +36,9 @@ var db = DatabaseConfiguration.Build()
          .Create();
 ```
 
-Example - Complex: IOC/Container 
-```c#
+Example - Complex: IOC/Container
+
+```cs
 var container = new SimpleInjector.Container();
 
 container.RegisterSingleton<IDatabaseBuildConfiguration>(DatabaseConfiguration.Build()
@@ -52,29 +55,37 @@ container.Register<IDatabase>(() => container.GetInstance<IDatabaseBuildConfigur
 
 ### Flags
 
-**`WithNamedParams() `** 
+**`WithNamedParams()`**
 
 This is the default when no call to `WithoutNamedParams()` is made.
 
-    var db = DatabaseConfiguration.Build().WithNamedParams().Create();
+```cs
+var db = DatabaseConfiguration.Build().WithNamedParams().Create();
+```
 
-**`WithoutNamedParams()`** 
+**`WithoutNamedParams()`**
 
 Do not allow named parameters.
 
-    var db = DatabaseConfiguration.Build().WithoutNamedParams().Create();
+```cs
+var db = DatabaseConfiguration.Build().WithoutNamedParams().Create();
+```
 
-**`WithAutoSelect()`** 
+**`WithAutoSelect()`**
 
 This is the default when on call to `WithoutAutoSelect()` is made.
 
-    var db = DatabaseConfiguration.Build().WithAutoSelect().Create();
+```cs
+var db = DatabaseConfiguration.Build().WithAutoSelect().Create();
+```
 
 **`WithoutAutoSelect()`**
 
 Do not build the select part for any statement missing it.
 
-    var db = DatabaseConfiguration.Build().WithoutAutoSelect().Create();
+```cs
+var db = DatabaseConfiguration.Build().WithoutAutoSelect().Create();
+```
 
 ### Options that take parameters
 
@@ -82,13 +93,15 @@ Do not build the select part for any statement missing it.
 
 When not set the `IDbCommand.CommandTimeout` is not updated, so the .NET default of 30 seconds will be used.
 
-    var db = DatabaseConfiguration.Build().UsingCommandTimeout(60).Create();
+```cs
+var db = DatabaseConfiguration.Build().UsingCommandTimeout(60).Create();
+```
 
 **`UsingConnectionString(string connectionString)`**
 
 Also requires a provider to be specified by a call to any `UsingProvider` method.
 
-```c#
+```cs
 var db = DatabaseConfiguration.Build()
         .UsingConnectionString("my.connection.string;")
         .UsingProvider<MySqlDatabaseProvider>()
@@ -99,7 +112,7 @@ var db = DatabaseConfiguration.Build()
 
 The value should match a corresponding connection string in the app/web configuration file.
 
-```XML
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <connectionStrings>
@@ -111,7 +124,7 @@ The value should match a corresponding connection string in the app/web configur
 </configuration>
 ```
 
-```c#
+```cs
 var db = DatabaseConfiguration.Build()
         .UsingConnectionStringName("mssql")
         .Create();
@@ -121,7 +134,7 @@ var db = DatabaseConfiguration.Build()
 
 An instance of type T will be used.
 
-```c#
+```cs
 var db = DatabaseConfiguration.Build()
         .UsingProvider<MySqlDatabaseProvider>()
         .UsingConnectionString("my connection string;")
@@ -132,9 +145,9 @@ var db = DatabaseConfiguration.Build()
 
 An instance of type T will be used. The parameter `configure` will be called with the instance of type T passed to it.
 
-```c#
+```cs
 var db = DatabaseConfiguration.Build()
-        .UsingProvider<CustomMySqlDatabaseProvider>(p => 
+        .UsingProvider<CustomMySqlDatabaseProvider>(p =>
              {
                  p.EnableSuperFastNetworkSupportFeature = true;
                  p.SomeOtherItemThatCanBeConfigured = Configuration.Yey;
@@ -148,7 +161,7 @@ var db = DatabaseConfiguration.Build()
 
 Accepts a `provider` of type T.
 
-```c#
+```cs
 var db = DatabaseConfiguration.Build()
         .UsingProvider(new MySqlDatabaseProvider())
         .UsingConnectionString("my connection string;")
@@ -159,9 +172,9 @@ var db = DatabaseConfiguration.Build()
 
 Accepts a `provider` of type T. The parameter `configure` will be called with the instance of type T passed to it.
 
-```c#
+```cs
 var db = DatabaseConfiguration.Build()
-        .UsingProvider(new CustomMySqlDatabaseProvider(), p => 
+        .UsingProvider(new CustomMySqlDatabaseProvider(), p =>
              {
                  p.EnableSuperFastNetworkSupportFeature = true;
                  p.SomeOtherItemThatCanBeConfigured = Configuration.Yey;
@@ -175,7 +188,7 @@ var db = DatabaseConfiguration.Build()
 
 An instance of T will be used.
 
-```c#
+```cs
 var db = DatabaseConfiguration.Build()
          .UsingConnectionName("MyConnection")
          .UsingDefaultMapper<ConventionMapper>()
@@ -186,7 +199,7 @@ var db = DatabaseConfiguration.Build()
 
 An instance of type T will be used. The parameter `configure` will be called with the instance of type T passed to it.
 
-```c#
+```cs
 var db = DatabaseConfiguration.Build()
          .UsingConnectionName("MyConnection")
          .UsingDefaultMapper<ConventionMapper>(m =>
@@ -203,9 +216,9 @@ var db = DatabaseConfiguration.Build()
 
 **`UsingDefaultMapper<T>(T mapper)`**
 
-Accepts a `mapper` of type T. 
+Accepts a `mapper` of type T.
 
-```c#
+```cs
 var db = DatabaseConfiguration.Build()
          .UsingConnectionName("MyConnection")
          .UsingDefaultMapper(new MyCustomMapper())
@@ -216,7 +229,7 @@ var db = DatabaseConfiguration.Build()
 
 Accepts a `mapper` of type T. The parameter `configure` will be called with the instance of type T passed to it.
 
-```c#
+```cs
 var db = DatabaseConfiguration.Build()
          .UsingConnectionName("MyConnection")
          .UsingDefaultMapper(new MyCustomMapper(), m =>
@@ -225,4 +238,3 @@ var db = DatabaseConfiguration.Build()
          })
          .Create();
 ```
-

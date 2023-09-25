@@ -2,7 +2,7 @@ There are a few various ways to construct a new instance of PetaPoco, each solvi
 
 The API, as it stands, comprises:
 
-```c#
+```cs
 // Fluent configuration constructor
 public Database(IBuildConfiguration configuration)
 
@@ -16,7 +16,7 @@ public Database(string connectionString, IProvider provider, IMapper defaultMapp
 
 If you're using Full Framework (4.x) where the `ConfigurationManager` class is available, these additional constructors are available:
 
-```c#
+```cs
 // Traditional constructors for framework 4.x
 public Database(IMapper defaultMapper = null)
 public Database(string connectionStringName, IMapper defaultMapper = null)

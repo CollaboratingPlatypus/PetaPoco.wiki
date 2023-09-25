@@ -33,9 +33,9 @@ PetaPoco uses the following process when [mapping tables](https://github.com/Col
 1. The convention mapper first checks if the class is decorated with `TableNameAttribute` to obtain the table name. If not found, the `Type.Name` for the class and is passed through the `InflectTableName` hook (which by convention does nothing), and used as the database table name.
 2. The mapper then checks if the class is decorated with `PrimaryKeyAttribute`. If found, the attribute's properties are used to determine the primary key column name, auto-increment flag, and (if Oracle) an optional sequence name. If found, table mapping ends here.
 3. If not found, it attempts to find the first property in that class that fits the naming format `"Id"`, `"{Type.Name}Id"`, or `"{Type.Name}_Id"`, case-insensitive. If no property is found, the table is treated as one without a primary key, and table mapping ends here.
-3. If a property fitting this naming convention is found, the `PropertyInfo.Name` for that property is passed through the `InflectColumnName` hook (which by convention does nothing), and used as the primary key column name.
-4. The property is then passed through `IsPrimaryKeyAutoIncrement` to determine whether the column is auto-incrementing. By convention, it will be true if the `PropertyInfo.PropertyType` is of type `long`, `ulong`, `int`, `uint`, `short`, or `ushort`.
-5. Finally, the property is passed through the `GetSequenceName` hook (which by convention does nothing).
+4. If a property fitting this naming convention is found, the `PropertyInfo.Name` for that property is passed through the `InflectColumnName` hook (which by convention does nothing), and used as the primary key column name.
+5. The property is then passed through `IsPrimaryKeyAutoIncrement` to determine whether the column is auto-incrementing. By convention, it will be true if the `PropertyInfo.PropertyType` is of type `long`, `ulong`, `int`, `uint`, `short`, or `ushort`.
+6. Finally, the property is passed through the `GetSequenceName` hook (which by convention does nothing).
 
 Pseudocode for MapTable:
 

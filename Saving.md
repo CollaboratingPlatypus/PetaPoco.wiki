@@ -1,8 +1,8 @@
 PetaPoco supports very flexible methods for saving data. The easiest way to demonstrate how to save data is probably through a couple of working examples. However, first, we should cover the API as these working examples will be of course making use of it.
 
-## The API:
+## The API
 
-```C#
+```cs
 /// <summary>
 ///     Check if a poco represents a new row
 /// </summary>
@@ -35,14 +35,13 @@ Task SaveAsync(string tableName, string primaryKeyName, object poco);
 /// <param name="poco">The POCO object to be saved</param>
 void Save(object poco);
 Task SaveAsync(object poco);
-
 ```
 
 ## Examples
 
 The examples below are taken from our [integration tests](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco.Tests.Integration/Documentation/Save.cs).
 
-``` c#
+```cs
 [Collection("MssqlTests")]
 public class Save : BaseDatabase
 {
@@ -102,11 +101,11 @@ public class Save : BaseDatabase
 }
 ```
 
-## Table definitions
+## Table Definitions
 
 The database table definitions used by PetaPoco for the MSSQL documentation and [integration tests](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco.Tests.Integration/Scripts/MSSQLBuildDatabase.sql) are shown below.
 
-```
+```sql
 CREATE TABLE dbo.[People] (
 	[Id] UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
 	[FullName] NVARCHAR(255),

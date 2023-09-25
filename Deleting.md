@@ -1,8 +1,8 @@
 PetaPoco supports very flexible methods for deleting data. The easiest way to demonstrate how to delete data is probably through a couple of working examples. However, first, we should cover the API as these working examples will be of course making use of it.
 
-## The API:
+## The API
 
-```C#
+```cs
 /// <summary>
 ///     Performs and SQL Delete
 /// </summary>
@@ -23,7 +23,7 @@ Task<int> DeleteAsync(string tableName, string primaryKeyName, object poco);
 ///     primary key value)
 /// </param>
 /// <param name="primaryKeyValue">
-///     The value of the primary key identifing the record to be deleted (or null, or get this
+///     The value of the primary key identifying the record to be deleted (or null, or get this
 ///     value from the POCO instance)
 /// </param>
 /// <returns>The number of rows affected</returns>
@@ -74,7 +74,7 @@ Task<int> DeleteAsync<T>(Sql sql);
 
 The examples below are taken from our [integration tests](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco.Tests.Integration/Documentation/Delete.cs).
 
-``` c#
+```cs
 [Collection("MssqlTests")]
 public class Deletes : BaseDatabase
 {
@@ -92,17 +92,17 @@ public class Deletes : BaseDatabase
 
         // Tell PetaPoco to insert it
         DB.Insert(person);
-        
+
         // Obviously, we find only 1 matching person in the db
         var count = DB.ExecuteScalar<int>("SELECT COUNT([Id]) FROM [People] WHERE [Id] = @Id", new { person.Id });
         count.ShouldBe(1);
-        
+
         // Tell PetaPoco to delete it
         DB.Delete(person);
-        
+
         // Obviously, we should now have none in the db
         count = DB.ExecuteScalar<int>("SELECT COUNT([Id]) FROM [People] WHERE [Id] = @0", person.Id);
-        count.ShouldBe(0);  
+        count.ShouldBe(0);
     }
 
     [Fact]
@@ -114,22 +114,22 @@ public class Deletes : BaseDatabase
         // Add a note
         var note = new Note { Text = "This is my note", CreatedOn = DateTime.UtcNow };
         DB.Insert(note);
-        
+
         // As note.id is auto increment, we should have an id of 1
         note.Id.ShouldBe(1);
-        
+
         // Obviously, we should find only one matching note in the db
         var count = DB.ExecuteScalar<int>("SELECT COUNT([Id]) FROM [Note] WHERE [Id] = @Id", new { note.Id });
         count.ShouldBe(1);
-        
+
         // Now, tell PetaPoco to delete a note with the id of 1
         DB.Delete<Note>(note.Id);
-        
+
         // Obviously, we should now have none in the db
         count = DB.ExecuteScalar<int>("SELECT COUNT([Id]) FROM [Note] WHERE [Id] = @0", note.Id);
         count.ShouldBe(0);
     }
-    
+
     [Fact]
     public void DeleteCustomWhere()
     {
@@ -139,22 +139,22 @@ public class Deletes : BaseDatabase
         // Add a note
         var note = new Note { Text = "This is my note", CreatedOn = DateTime.UtcNow };
         DB.Insert(note);
-        
+
         // As note.id is auto increment, we should have an id of 1
         note.Id.ShouldBe(1);
-        
+
         // Obviously, we should find only one matching note in the db
         var count = DB.ExecuteScalar<int>("SELECT COUNT([Id]) FROM [Note] WHERE [Id] = @Id", new { note.Id });
         count.ShouldBe(1);
-        
+
         // Now, we'll tell PetaPoco how to delete the note
         DB.Delete<Note>("WHERE [Id] = @Id", new { note.Id });
-        
+
         // Obviously, we should now have none in the db
         count = DB.ExecuteScalar<int>("SELECT COUNT([Id]) FROM [Note] WHERE [Id] = @0", note.Id);
         count.ShouldBe(0);
     }
-    
+
     [Fact]
     public void DeleteCustomSqlWhere()
     {
@@ -164,24 +164,24 @@ public class Deletes : BaseDatabase
         // Add a note
         var note = new Note { Text = "This is my note", CreatedOn = DateTime.UtcNow };
         DB.Insert(note);
-        
+
         // As note.id is auto increment, we should have an id of 1
         note.Id.ShouldBe(1);
-        
+
         // Obviously, we should find only one matching note in the db
         var count = DB.ExecuteScalar<int>("SELECT COUNT([Id]) FROM [Note] WHERE [Id] = @Id", new { note.Id });
         count.ShouldBe(1);
-        
+
         // Now, we'll tell PetaPoco how to delete the note
         var sql = new Sql();
         sql.Where("[Id] = @Id", new { note.Id });
         DB.Delete<Note>(sql);
-        
+
         // Obviously, we should now have none in the db
         count = DB.ExecuteScalar<int>("SELECT COUNT([Id]) FROM [Note] WHERE [Id] = @0", note.Id);
         count.ShouldBe(0);
     }
-    
+
     [Fact]
     public void DeleteAdvanced()
     {
@@ -190,17 +190,17 @@ public class Deletes : BaseDatabase
 
         // Tell PetaPoco to insert it, but to the table SpecificPeople and not People
         DB.Insert("SpecificPeople", person);
-        
+
         // Obviously, we find only 1 matching person in the db
         var count = DB.ExecuteScalar<int>("SELECT COUNT([Id]) FROM [SpecificPeople] WHERE [Id] = @Id", new { person.Id });
         count.ShouldBe(1);
-        
+
         // Tell PetaPoco to delete it, but in the table SpecificPeople and not People
         DB.Delete("SpecificPeople", "Id", person);
-        
+
         // Obviously, we should now have none in the db
         count = DB.ExecuteScalar<int>("SELECT COUNT([Id]) FROM [SpecificPeople] WHERE [Id] = @0", person.Id);
-        count.ShouldBe(0);  
+        count.ShouldBe(0);
     }
 }
 
@@ -308,11 +308,11 @@ public class OrderLine
 }
 ```
 
-## Table definitions
+## Table Definitions
 
 The database table definitions used by PetaPoco for the MSSQL documentation and [integration tests](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco.Tests.Integration/Scripts/MSSQLBuildDatabase.sql) are shown below.
 
-```
+```sql
 CREATE TABLE dbo.[People] (
 	[Id] UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
 	[FullName] NVARCHAR(255),

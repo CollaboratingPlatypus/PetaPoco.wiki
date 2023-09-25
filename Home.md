@@ -1,4 +1,4 @@
-## Welcome to the official PetaPoco wiki!
+## Welcome to the official PetaPoco wiki
 
 :exclamation: We are in the process of rewriting the documentation. If something is missing please review the [old documentation](Old-Documentation).
 
@@ -16,7 +16,7 @@ So, what's with the name? When [Brad Robinson](https://www.toptensoftware.com/) 
 
 ## Flavours
 
-As of version 6, PetaPoco only comes in one flavour. 
+As of version 6, PetaPoco only comes in one flavour.
 
 * **NuGet Peta Core** Compiled - <https://www.nuget.org/packages/PetaPoco.Compiled/> - A compiled version which your project references.
 

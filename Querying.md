@@ -4,8 +4,8 @@ This is a brief introduction to the various types of query PetaPoco can perform.
 
 The `Database` class has two methods for retrieving records: `Query` and `Fetch`. These are pretty much identical except `Fetch` returns a List<> of POCO's whereas `Query` uses `yield return` to iterate over the results without loading the whole set into memory.
 
-```c#
-var inmemorylist = db.Fetch<article>("SELECT * FROM Articles") 
+```cs
+var inmemorylist = db.Fetch<article>("SELECT * FROM Articles")
 foreach (var a in inmemorylist)
 {
     Console.WriteLine($"{a.Id} - {a.Title}");
@@ -13,7 +13,7 @@ foreach (var a in inmemorylist)
 Console.WriteLine($"Count: {inmemorylist.Count}");
 ```
 
-```c#
+```cs
 foreach (var a in db.Query<article>("SELECT * FROM Articles"))
 {
     Console.WriteLine($"{a.Id} - {a.Title}");
@@ -24,7 +24,7 @@ foreach (var a in db.Query<article>("SELECT * FROM Articles"))
 
 PetaPoco supports some [LINQ inspired](Querying-LINQ-Style) query methods: `Exists`, `Single`, `SingleOrDefault`, `First` and `FirstOrDefault` (along with their Async counterparts). These methods follow this form:
 
-```c#
+```cs
 var person = db.FirstOrDefault<Person>("SELECT * From Person WHERE Id = @0", 12); // Returns a Person or NULL
 ```
 
@@ -34,26 +34,26 @@ See [Querying LINQ Style](Querying-LINQ-Style) for detailed usage.
 
 PetaPoco can derive the table name, or you can decorate your POCO with [mapping attributes](Mapping-Pocos). As such, a simple SELECT can start at the WHERE clause:
 
-```c#
+```cs
 var person = db.FirstOrDefault<Person>("WHERE Id = @0", 12); // Returns a Person or NULL
 ```
 
 A simple [SQL Builder](Building-SQL-Queries) is available:
 
-```c#
+```cs
 var a = db.Query<article>(PetaPoco.Sql.Builder
-    .Append("SELECT * FROM articles")    
+    .Append("SELECT * FROM articles")
     .Append("ORDER BY article_id")
 )
 ```
 
 And there are methods for the common SQL clauses:
 
-```c#
+```cs
 var sql = PetaPoco.Sql.Builder()
-            .Select("*")    
-            .From("articles")    
-            .Where("date_created < @0", DateTime.UtcNow)    
+            .Select("*")
+            .From("articles")
+            .Where("date_created < @0", DateTime.UtcNow)
             .OrderBy("date_created DESC");
 ```
 
@@ -65,17 +65,17 @@ See also: [SQL Builder](Building-SQL-Queries), [Mapping POCOs](Mapping-Pocos), [
 
 Pass in numbered parameters:
 
-```c#
-var a = db.Query<article>("SELECT * FROM articles WHERE article_id>=@0 and article_id<@1", firstid, lastid)    
+```cs
+var a = db.Query<article>("SELECT * FROM articles WHERE article_id>=@0 and article_id<@1", firstid, lastid)
 ```
 
-Any `@` characters in the SQL should be escaped as `@@`. 
+Any `@` characters in the SQL should be escaped as `@@`.
 
 If you use the [SQL Builder](Building-SQL-Queries) the parameter numbers are reset to zero for each appended segment:
 
-```c#
+```cs
 var a = db.Query<article>(PetaPoco.Sql.Builder
-    .Append("SELECT * FROM articles")    
+    .Append("SELECT * FROM articles")
     .Append("WHERE article_id=@0", child_id)
     .Append("OR article_id=@0", parent_id)
 )
@@ -83,9 +83,9 @@ var a = db.Query<article>(PetaPoco.Sql.Builder
 
 The SQL Builder is also useful for building dynamic WHERE clauses:
 
-```c#
+```cs
 var sql = PetaPoco.Sql.Builder
-    .Append("SELECT * FROM articles")    
+    .Append("SELECT * FROM articles")
     .Append("WHERE article_id=@0", id);
 
 if (start_date.HasValue)
@@ -99,7 +99,7 @@ var a = db.Query<article>(sql)
 
 Named parameters can be passed via a concrete or anonymous type with properties that match the parameter names:
 
-```c#
+```cs
 class ParmValues
 {
     public int Foo { get; set; }
@@ -114,7 +114,7 @@ var parms = new ParmValues()
 
 db.Query<SomeClass>(sql, parms);
 
-// OR 
+// OR
 
 db.Query<SomeClass>(sql, new { Foo = 5, Bar = "apple" });
 ```
@@ -123,20 +123,20 @@ db.Query<SomeClass>(sql, new { Foo = 5, Bar = "apple" });
 
 PetaPoco can automatically perform paged requests.
 
-```c#
+```cs
 var result = db.Page<article>(1, 20, // <-- page number and items per page
         "SELECT * FROM articles WHERE category=@0 ORDER BY date_posted DESC", "coolstuff");
 ```
 
 In return you'll get a PagedFetch object:
 
-```c#
+```cs
 public class Page<T> where T:new()
 {
     public long CurrentPage { get; set; }
     public long ItemsPerPage { get; set; }
-    public long TotalPages { get; set; }    
-    public long TotalItems { get; set; }    
+    public long TotalPages { get; set; }
+    public long TotalItems { get; set; }
     public List<T> Items { get; set; }
 }
 ```
@@ -153,7 +153,7 @@ You now have everything to display a page of data and a pager control all wrappe
 
 A future release will allow parameters to be passed in a Dictionary:
 
-```c#
+```cs
 var dict = new Dictionary<string, object>()
 {
     ["Foo"] = 5,

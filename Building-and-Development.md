@@ -1,20 +1,53 @@
-There's only a few got-chas with PetaPoco the solution; nothing anybody should be too concerned with.
+Interested in contributing to PetaPoco? Here you will find a brief overview of the development tools and testing environment used, and how to get set up and start contributing.
 
-## IDE
+## Development Environment
 
-We develop and build locally using VS 2015. If you don't own VS 2015 there's the free [community edition](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx) which is available for download. 
+Development can be done in either Visual Studio 2022 or VSCode. Both are well-suited for PetaPoco development, so you can choose the one you're most comfortable with. If using VSCode, there are a couple extensions you need installed for C# intellisense, building and testing. These, along with preconfigured launch settings and tasks, are included in ".vscode" configuration folder.
 
-## Additional developer machine software 
+### Additional Software
 
-To run all the integration tests, the development machine needs to have the following software installed
+For integration testing, we use Docker containers to ensure consistent testing across the various databases that PetaPoco supports - MS SQL Server, MySQL, MariaDB, Firebird, and PostgreSQL - without cluttering your personal development environment. If you don't have it installed already, you will need to install [Docker Desktop](https://www.docker.com/products/docker-desktop/) (free download).
 
-* Microsoft SQL Server 2014 Express [download](https://www.microsoft.com/en-au/download/details.aspx?id=42299), as it's used to attached the integration test db and only express support the attach feature (I know - sigh).
-* We use docker for MySQL and PostgreSQL. The docker toolbox for windows is a free [download](https://www.docker.com/docker-toolbox). In the PetaPoco solution there's the folder `PetaPoco.Tests.Docker` which has all docker scripts a developer will need. The typical scripts used after install are `DockerStartVm.sh` to start the vm, if not already running, then `ExecuteDockerComposeUP.sh` to load the two docker engines. Once running, both MySQL and PostgreSQL integration tests will run. _First time docker users, run kitematic at least once to set up the docker environment correctly._
+Integration and Unit Tests are currently being added to our CI/CD pipeline as well.
 
-## Running unit tests
+## Setting Up Your Development Environment
 
-Out of the box, unit tests can be run by using the built-in VS test runner. For developers who use the popular R# software a xunit runner is available as a plugin. See the R# [gallery](https://resharper-plugins.jetbrains.com/packages?q=xunit+test) for more information.
+The first order of business, naturally, is to clone the PetaPoco repository to your local machine. Once that's done, open the project in your chosen IDE - either Visual Studio 2022 or VSCode - and restore all the required NuGet packages or rebuild the solution:
 
-## Additional information
+```bash
+# Clone PetaPoco and navigate into the directory
+git clone https://github.com/CollaboratingPlatypus/PetaPoco.git && cd PetaPoco
 
-See the [appveyor.yml](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/appveyor.yml) build file for other handy build tips.
+# Pick your poison:
+# For Visual Studio 2022, open solution file
+start PetaPoco.sln
+
+# OR
+
+# For VSCode, open directory and restore Nuget packages
+code . && dotnet restore # VSCode
+```
+
+## Running Integration Tests
+
+### Docker Setup
+
+If you're new to Docker, it's a tool designed to make it easier to create, deploy, and run applications in a sandboxed environment by using containers. For PetaPoco, Docker is used to run all the DBMS integration tests (with the exception of MS Access). After installing Docker Desktop, simply use the supplied PowerShell scripts included in the root directory to start and stop the containers (referred to as "up" and "down" in the Docker build scripts).
+
+Alternatively, VSCode has fantastic support for managing container images. Simply right-click "docker-compose.yml" and launch the container, or pick a specific image depending on which tests you intend to run.
+
+### SQLite for Quick Local Tests
+
+For quick local tests on a Windows environment, SQLite is your friend. It's lightweight, fast, and doesn't require you to set up a Docker container, making it convenient for quick iterations. SQLite allows for rapid testing, often completing all integration tests in under a minute on modern hardware.
+
+### MS Access Setup
+
+The only DBMS not currently containerized is MS Access, which is currently supported as of PetaPoco v6. If you're planning to run MS Access tests, you'll also need to install the [MS Access Database Engine 2010 Redistributable](https://www.microsoft.com/en-US/download/details.aspx?id=13255) directly from Microsoft's website.
+
+Note that MS SQL Server Compact Edition (SQL CE 4.0) [has reached the end of it's fixed lifecycle policy](https://learn.microsoft.com/en-us/lifecycle/products/microsoft-sql-server-compact-40), and is no longer included in the integration testing, although some unofficial support will remain for backward compatibility.
+
+## Contributing Code
+
+When it comes to contributing code, PetaPoco follows a feature branching strategy. Create a new branch for each feature or bugfix you're working on. Once you're done, make a pull request to the "Development" branch. For more on writing tests, contributing guidelines and more, see the relevant topics in our [Wiki pages](https://github.com/CollaboratingPlatypus/PetaPoco/wiki).
+
+Contributions from the community are what make PetaPoco the versatile and robust micro-ORM it's known for. Whether you're fixing bugs, adding features, or improving documentation, your efforts are highly valued. For more detailed guidelines, please refer to the project's [contribution guide](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/CONTRIBUTING.md).

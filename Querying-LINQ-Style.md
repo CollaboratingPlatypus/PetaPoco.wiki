@@ -4,7 +4,7 @@ PetaPoco supports a few LINQ inspired query methods. These methods are for commo
 
 _Returns `true` or `false` depending on whether the given primary key or statement matches one or more records._
 
-```csharp
+```cs
 var result = db.Exists<Person>(12); // True or False
 result = db.Exists<Person>((object)"JohnSmith"); // Need to cast a string key to object to get the right overload
 
@@ -17,7 +17,7 @@ result = db.Exists<Person>("WHERE FirstName LIKE '%@0%'", "PetaPoco"); // True o
 
 _Throws an exception if none or more than one record is returned._
 
-```csharp
+```cs
 var person = db.Single<Person>(12); // The person or an exception
 result = db.Single<Person>((object)"JohnSmith"); // Need to cast a string key to object to get the right overload
 
@@ -30,7 +30,7 @@ person = db.Single<Person>("WHERE FirstName LIKE '%@0%'", "PetaPoco"); // The pe
 
 _Returns `default(T)`, most likely null, if none or more than one record is returned._
 
-```csharp
+```cs
 var person = db.SingleOrDefault<Person>(12); // The person or NULL
 result = db.SingleOrDefault<Person>((object)"JohnSmith"); // Need to cast a string key to object to get the right overload
 
@@ -44,7 +44,7 @@ person = db.SingleOrDefault<Person>("WHERE FirstName LIKE '%@0%'", "PetaPoco"); 
 * _Throws an exception if none is returned._
 * _Returns the first record._
 
-```csharp
+```cs
 var person = db.First<Person>("WHERE Id = @0", 12); // The person, or an exception
 
 person = db.First<Person>("WHERE FirstName LIKE '%@0%'", "PetaPoco"); // The person or an exception if no records are found
@@ -55,7 +55,7 @@ person = db.First<Person>("WHERE FirstName LIKE '%@0%'", "PetaPoco"); // The per
 * _Returns `default(T)`, most likely null, if no record is returned._
 * _Returns the first record._
 
-```csharp
+```cs
 var person = db.FirstOrDefault<Person>("WHERE Id = @0", 12); // The person or NULL
 
 person = db.FirstOrDefault<Person>("WHERE FirstName LIKE '%@0%'", "PetaPoco"); // The person or NULL if no records are found

@@ -1,6 +1,6 @@
 As of v6.0.344-beta, PetaPoco includes native support for stored procedures. The new methods are:
 
-```csharp
+```cs
 // Execute a stored proc that returns a data set as IEnumerable<T>
 IEnumerable<T> QueryProc<T>(string storedProcedureName, params object[] args);
 
@@ -18,13 +18,13 @@ Because parameters need to be added with names that correspond to the parameter 
 
 Here's an example of usage:
 
-```csharp
+```cs
 using (var db = new Database())
 {
     var records = db.FetchProc<MyClass>("GetFooByCategory", new { Category = "Bar" });
-    
+
     // OR
-    
+
     var param = new SqlParameter("Category", "Bar");
     var records = db.FetchProc<MyClass>("GetFooByCategory", param);
 }

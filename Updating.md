@@ -1,8 +1,8 @@
 PetaPoco supports very flexible methods for updating data. The easiest way to demonstrate how to update data is probably through a couple of working examples. However, first, we should cover the API as these working examples will be of course making use of it.
 
-## The API:
+## The API
 
-```C#
+```cs
 /// <summary>
 ///     Performs an SQL update
 /// </summary>
@@ -100,7 +100,7 @@ int Update<T>(Sql sql);
 
 The examples below are taken from our [integration tests](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco.Tests.Integration/Documentation/Updates.cs).
 
-``` c#
+```cs
 [Collection("MssqlTests")]
 public class Updates : BaseDatabase
 {
@@ -149,7 +149,7 @@ public class Updates : BaseDatabase
         // Get the poco data
         var pocoData = PocoData.ForType(person.GetType(), DB.DefaultMapper);
 
-        // Tell PetaPoco to update only ther person's name
+        // Tell PetaPoco to update only the person's name
         // The update statement produced is `UPDATE [People] SET [FullName] = @0 WHERE [Id] = @1`
         DB.Update(person, new [] { pocoData.GetColumnName(nameof(Person.Name)) });
 
@@ -205,7 +205,7 @@ public class Updates : BaseDatabase
         var note4 = new Note { Text = "PetaPoco's note", CreatedOn = new DateTime(1948, 1, 11, 4, 2, 4, DateTimeKind.Utc) };
         var note5 = new Note { Text = "PetaPoco's note", CreatedOn = new DateTime(1948, 1, 11, 4, 2, 4, DateTimeKind.Utc) };
 
-        // Each of the API usages here is effectively the same, as PetaPoco is providing the correct unknown values. 
+        // Each of the API usages here is effectively the same, as PetaPoco is providing the correct unknown values.
         // This is because the poco has been mapped by convention and therefore PetaPoco understands how to do this.
         DB.Insert(note1);
         DB.Insert(note2);
@@ -233,7 +233,7 @@ public class Updates : BaseDatabase
         var sql2 = new Sql($"SET {DB.Provider.EscapeSqlIdentifier(pocoData.GetColumnName(nameof(Note.Text)))} = @1 " +
                             $"WHERE {DB.Provider.EscapeSqlIdentifier(pocoData.TableInfo.PrimaryKey)} = @0", note5.Id, note5.Text);
         DB.Update<Note>(sql2);
-            
+
         // Just to be sure
         DB.ExecuteScalar<int>("SELECT COUNT(*) FROM [Note] WHERE CAST(Text AS NVARCHAR(MAX)) = @0", "PetaPoco's note some more text").ShouldBe(5);
     }
@@ -243,15 +243,15 @@ public class Updates : BaseDatabase
     {
         // Create the UnconventionalPocos table
         DB.Execute(@"IF EXISTS(SELECT * FROM INFORMATION_SCHEMA.TABLES t WHERE t.TABLE_SCHEMA = 'dbo' AND t.TABLE_NAME = 'TBL_UnconventionalPocos')
-	                        DROP TABLE dbo.[TBL_UnconventionalPocos]
+                            DROP TABLE dbo.[TBL_UnconventionalPocos]
 
                         CREATE TABLE dbo.[TBL_UnconventionalPocos] (
-	                        [PrimaryKey] INT IDENTITY(1,1) PRIMARY KEY,
-	                        [Text] NTEXT NOT NULL
+                            [PrimaryKey] INT IDENTITY(1,1) PRIMARY KEY,
+                            [Text] NTEXT NOT NULL
                         )");
 
         // This POCO is unconventional because, when using the default conventional mapper, PetaPoco won't understand how this poco maps to the database.
-        // To understand the power of unconventional mapping, a developer could configure it to work in this situation. 
+        // To understand the power of unconventional mapping, a developer could configure it to work in this situation.
         var poco = new UnconventionalPoco { Text = "PetaPoco" };
 
         // Insert the poco
@@ -274,11 +274,11 @@ public class Updates : BaseDatabase
     {
         // Create the UnconventionalPocos table
         DB.Execute(@"IF EXISTS(SELECT * FROM INFORMATION_SCHEMA.TABLES t WHERE t.TABLE_SCHEMA = 'dbo' AND t.TABLE_NAME = 'TBL_UnconventionalPocos')
-	                        DROP TABLE dbo.[TBL_UnconventionalPocos]
+                            DROP TABLE dbo.[TBL_UnconventionalPocos]
 
                         CREATE TABLE dbo.[TBL_UnconventionalPocos] (
                             [PrimaryKey] INT IDENTITY(1,1) PRIMARY KEY,
-	                        [Text] NTEXT NOT NULL
+                            [Text] NTEXT NOT NULL
                         )");
 
         // Reconfigure the convention mapper
@@ -298,7 +298,7 @@ public class Updates : BaseDatabase
 
         // Create the POCO
         var poco = new UnconventionalPoco { Text = "PetaPoco" };
-            
+
         // Tell PetaPoco to insert it
         var id = DB.Insert(poco);
 
@@ -326,11 +326,11 @@ public class Updates : BaseDatabase
     {
         // Create the table for our unknown but conventional POCO
         DB.Execute(@"IF EXISTS(SELECT * FROM INFORMATION_SCHEMA.TABLES t WHERE t.TABLE_SCHEMA = 'dbo' AND t.TABLE_NAME = 'XFiles')
-	                        DROP TABLE dbo.[XFiles]
+                            DROP TABLE dbo.[XFiles]
 
                         CREATE TABLE dbo.[XFiles] (
                             [Id] INT IDENTITY(1,1) PRIMARY KEY,
-	                        [FileName] VARCHAR(255) NOT NULL
+                            [FileName] VARCHAR(255) NOT NULL
                         )");
 
         // Anonymous type are friend of PetaPoco
@@ -359,11 +359,11 @@ public class Updates : BaseDatabase
     {
         // Create the table for our unknown but conventional POCO
         DB.Execute(@"IF EXISTS(SELECT * FROM INFORMATION_SCHEMA.TABLES t WHERE t.TABLE_SCHEMA = 'dbo' AND t.TABLE_NAME = 'XFiles')
-	                        DROP TABLE dbo.[XFiles]
+                            DROP TABLE dbo.[XFiles]
 
                         CREATE TABLE dbo.[XFiles] (
                             [Id] INT IDENTITY(1,1) PRIMARY KEY,
-	                        [FileName] VARCHAR(255) NOT NULL
+                            [FileName] VARCHAR(255) NOT NULL
                         )");
 
         // Dynamics type are friend of PetaPoco
@@ -493,11 +493,11 @@ public class OrderLine
 }
 ```
 
-## Table definitions
+## Table Definitions
 
 The database table definitions used by PetaPoco for the MSSQL documentation and [integration tests](https://github.com/CollaboratingPlatypus/PetaPoco/blob/master/PetaPoco.Tests.Integration/Scripts/MSSQLBuildDatabase.sql) are shown below.
 
-```
+```sql
 CREATE TABLE dbo.[People] (
 	[Id] UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
 	[FullName] NVARCHAR(255),

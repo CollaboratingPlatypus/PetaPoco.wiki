@@ -6,7 +6,7 @@ This is the default provider.
 
 ## Sql Server (MS Data)
 
-The new SQL Client form MS. See their [Github](https://github.com/dotnet/SqlClient) page for more info.
+The SQL Client from Microsoft. See their [Github](https://github.com/dotnet/SqlClient) repo for more info.
 
 ## MS Access
 
